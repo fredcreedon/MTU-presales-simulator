@@ -36,25 +36,14 @@ import {
 
 const appEl = document.getElementById("app");
 
-const PRACTICE_CATALOG = [
-  {
-    id: "crm",
-    label: "Week 4: Cloud CRM & Pipeline Analytics (MunsterTech Staffing)",
-    path: "./scenarios/formative-crm.json",
-  },
-  {
-    id: "cyber",
-    label: "Week 5: Managed Cybersecurity & NIS2 (Lee Valley Precision)",
-    path: "./scenarios/formative-cybersecurity.json",
-  },
-];
-
 const state = {
+  manifest: null,
+  manifestLoading: true,
+  manifestError: "",
   scenario: null,
   session: null,
   a11y: loadA11yPrefs(),
   setupMode: "tutorial", // "tutorial" | "formative" | "exam_practice" | "summative"
-  selectedPracticeId: "crm",
   // Pre-start Rules & Student Check-In modal state
   showCheckInModal: false,
   draftStudentId: "",
@@ -64,8 +53,6 @@ const state = {
   rulesAcknowledged: false,
   setupError: "",
   setupLoading: false,
-  customScenarioJson: null,
-  customScenarioName: "",
   topicFilter: "all",
   unseenUnlockStakeholders: new Set(),
   lastCoachingTurn: null,
@@ -317,12 +304,46 @@ function updateA11yPref(key, value) {
 // =========================================================
 // SETUP, RULES CHECK-IN & SCENARIO LOADING
 // =========================================================
+
+async function loadActiveManifest() {
+  state.manifestLoading = true;
+  state.manifestError = "";
+  try {
+    const res = await fetch(`./scenarios/active-manifest.json?ts=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load scenarios/active-manifest.json. Ensure the app is served over HTTP(S) or GitHub Pages.");
+    state.manifest = await res.json();
+    state.manifestLoading = false;
+  } catch (err) {
+    state.manifestLoading = false;
+    state.manifestError = err?.message || "Could not load active semester configuration.";
+  }
+  render();
+}
+
+function getModeConfig(mode) {
+  if (mode === "tutorial") {
+    return { enabled: true, passwordRequired: false, file: "./scenarios/tutorial-pos.json" };
+  }
+  const m = state.manifest?.modes?.[mode];
+  if (!m) {
+    return { enabled: false, passwordRequired: true, file: "" };
+  }
+  return m;
+}
+
 function handleOpenCheckIn() {
   if (state.setupMode === "tutorial") {
     launchSessionFromSetup();
     return;
   }
+  const modeCfg = getModeConfig(state.setupMode);
+  if (!modeCfg.enabled) {
+    state.setupError = "This mode is currently locked by your lecturer. Please check back when scheduled.";
+    render();
+    return;
+  }
   state.setupError = "";
+  state.draftExamCode = "";
   state.rulesAcknowledged = false;
   state.showCheckInModal = true;
   render();
@@ -333,12 +354,18 @@ async function launchSessionFromSetup(e) {
   stopSpeaking();
 
   const isTutorial = state.setupMode === "tutorial";
-  const isPractice = state.setupMode === "formative" || state.setupMode === "exam_practice";
+  const modeCfg = getModeConfig(state.setupMode);
+  const needsPassword = !isTutorial && Boolean(modeCfg.passwordRequired);
   const studentId = isTutorial ? "TUTORIAL" : state.draftStudentId.trim().toUpperCase();
   const studentName = isTutorial ? "Tutorial Walkthrough" : state.draftStudentName.trim();
-  const examCode = state.draftExamCode.trim();
+  const examCode = needsPassword ? state.draftExamCode.trim() : "";
 
   if (!isTutorial) {
+    if (!modeCfg.enabled) {
+      state.setupError = "This session mode is currently disabled by your lecturer.";
+      render();
+      return;
+    }
     if (!state.rulesAcknowledged) {
       state.setupError = "Please tick the box confirming you understand the Rules of Engagement before starting.";
       render();
@@ -349,8 +376,8 @@ async function launchSessionFromSetup(e) {
       render();
       return;
     }
-    if (state.setupMode === "summative" && !examCode) {
-      state.setupError = "Please enter the Summative Exam Code from the board.";
+    if (needsPassword && !examCode) {
+      state.setupError = "Please enter the Session Password provided by your lecturer.";
       render();
       return;
     }
@@ -362,29 +389,28 @@ async function launchSessionFromSetup(e) {
 
   try {
     let scenario;
-    let simMode = "formative";
+    const simMode = isTutorial ? "formative" : state.setupMode;
 
     if (isTutorial) {
       const res = await fetch("./scenarios/tutorial-pos.json", { cache: "no-store" });
       if (!res.ok) throw new Error("Could not load scenarios/tutorial-pos.json. Ensure the app is served over HTTP(S) or GitHub Pages.");
       scenario = await res.json();
-      simMode = "formative";
-    } else if (isPractice) {
-      if (state.customScenarioJson) {
-        scenario = state.customScenarioJson;
-      } else {
-        const entry = PRACTICE_CATALOG.find((c) => c.id === state.selectedPracticeId) || PRACTICE_CATALOG[0];
-        const res = await fetch(entry.path, { cache: "no-store" });
-        if (!res.ok) throw new Error(`Could not load ${entry.path}. Ensure the app is served over HTTP(S) or GitHub Pages.`);
-        scenario = await res.json();
-      }
-      simMode = state.setupMode;
     } else {
-      const res = await fetch("./scenarios/week6-exam.enc", { cache: "no-store" });
-      if (!res.ok) throw new Error("Could not load scenarios/week6-exam.enc.");
-      const envelope = await res.json();
-      scenario = await decryptScenarioEnvelope(envelope, examCode);
-      simMode = "summative";
+      const fetchUrl = `${modeCfg.file}?ts=${Date.now()}`;
+      const res = await fetch(fetchUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Could not load ${modeCfg.file}. Ask your lecturer to check the published semester pack.`);
+      const rawJson = await res.json();
+      if (needsPassword || rawJson.alg === "AES-256-GCM") {
+        scenario = await decryptScenarioEnvelope(rawJson, examCode);
+      } else {
+        scenario = rawJson;
+      }
+      if (state.manifest?.assignedProduct && !scenario.assignedProduct) {
+        scenario.assignedProduct = state.manifest.assignedProduct;
+      }
+      if (state.manifest?.systemCategory && !scenario.systemCategory) {
+        scenario.systemCategory = state.manifest.systemCategory;
+      }
     }
 
     let session;
@@ -905,31 +931,41 @@ function renderSetupGate() {
   const isGuided = mode === "formative";
   const isExamPractice = mode === "exam_practice";
   const isSummative = mode === "summative";
-  const isPracticeWithPicker = isGuided || isExamPractice;
+  const m = state.manifest;
+  const activeModeCfg = getModeConfig(mode);
 
   const modeDescriptions = {
     tutorial: {
       boxClass: "bg-indigo-50/70 border-indigo-200 text-indigo-950",
       title: "Harbour Bakehouse — Cloud POS Upgrade (5-Step Interactive Walkthrough)",
-      body: "No timer and no marks recorded. An on-screen coach guides you step-by-step through asking a Problem question, pinning verbatim evidence, triggering a cross-stakeholder Layer 2 unlock, seeing how traps impact rapport, and comparing a Weak vs. Strong 4-Box Dossier.",
+      body: "No password, no timer, and no marks recorded. An on-screen coach walks you through asking a Problem question, pinning verbatim quotes, spotting cross-stakeholder Layer 2 unlocks, experiencing a premature-pitch trap, and comparing a Weak vs. Strong 4-Box Dossier.",
     },
     formative: {
       boxClass: "bg-teal-50/60 border-teal-200 text-teal-950",
-      title: "Guided Lab Practice (Training Wheels On — Recommended for Week 4)",
-      body: "Includes live post-turn coaching cards, stakeholder rapport meters, SPIN/BANT tracker, pulsing Layer 2 unlock badges, auto-routed quote pins, and a full post-submission Debrief.",
+      title: "Week 4 — Guided Lab Practice (Training Wheels On)",
+      body: "Includes live post-turn coaching cards, stakeholder rapport meters, SPIN/BANT coverage tracker, pulsing Layer 2 unlock badges, auto-routed quote pins, and a full post-submission Debrief.",
     },
     exam_practice: {
       boxClass: "bg-slate-100 border-slate-300 text-slate-900",
-      title: "Exam Practice Mode (40-Min Zero-Hint Dress Rehearsal — Week 5)",
+      title: "Week 5 — Exam Practice Mode (40-Min Zero-Hint Dress Rehearsal)",
       body: "Replicates exact Week 6 exam conditions: NO live coaching, NO rapport meters, NO Layer 2 badges or highlights (follow-ups blend silently into the list), and manual quote-box assignment. Still unlocks the full Automated Score & Layer 2 Debrief after submitting.",
     },
     summative: {
       boxClass: "bg-amber-50/80 border-amber-300 text-amber-950",
-      title: "Summative Lab Exam (Week 6 Assessment — 40 Mins Standard / 50 Mins +10m DSS)",
-      body: "Zero live hints, silent blended follow-ups, manual pin assignment, and automated scores remain hidden after submission. You will review the Rules, check in with your Student ID & Exam Code, and start your timed session on the Client Brief.",
+      title: "Week 6 — Summative Lab Exam (40 Mins Standard / 50 Mins +10m DSS)",
+      body: "Zero live hints, silent blended follow-ups, manual pin assignment, and automated scores remain hidden after submission. Enter your Student ID and whiteboard password at check-in, then upload your downloaded .html dossier to Canvas.",
     },
   };
   const desc = modeDescriptions[mode];
+
+  const badgeFor = (k) => {
+    if (k === "tutorial") return `<span class="block text-[10px] font-medium text-indigo-700 mt-0.5">Open • No Password</span>`;
+    const cfg = getModeConfig(k);
+    if (!cfg.enabled) return `<span class="block text-[10px] font-medium text-slate-400 mt-0.5">Unavailable</span>`;
+    return cfg.passwordRequired
+      ? `<span class="block text-[10px] font-medium text-amber-800 mt-0.5">🔒 Password</span>`
+      : `<span class="block text-[10px] font-medium text-teal-700 mt-0.5">Open</span>`;
+  };
 
   return `
   <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
@@ -939,7 +975,7 @@ function renderSetupGate() {
           <div>
             <span class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded">INFO8019 • Technology Pre-Sales Practice</span>
             <h1 class="mt-2 text-xl sm:text-2xl font-bold text-slate-900">Pre-Sales Discovery Workbench</h1>
-            <p class="mt-1 text-sm text-slate-600 readable-prose">Choose your session mode below. Before any timed session begins, a check-in pop-up will review the Rules of Engagement and confirm your student details.</p>
+            <p class="mt-1 text-sm text-slate-600 readable-prose">Select your weekly session below. Before any timed run begins, a check-in pop-up reviews the Rules of Engagement and confirms your student details.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-action="toggle-a11y"
@@ -953,24 +989,47 @@ function renderSetupGate() {
         </div>
 
         <div class="p-6 space-y-5">
+          <!-- Active Semester Focus Banner (driven by Lecturer Admin Portal) -->
+          ${
+            state.manifestLoading
+              ? `<div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200 text-xs text-slate-500">Loading active semester configuration…</div>`
+              : state.manifestError
+              ? `<div class="p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">${escapeHtml(state.manifestError)}</div>`
+              : `<div class="p-4 rounded-xl bg-teal-950 text-white flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-semibold text-teal-300">Active Semester Focus ${m.semesterLabel ? "• " + escapeHtml(m.semesterLabel) : ""}</div>
+                    <div class="text-base font-bold mt-0.5">${escapeHtml(m.systemCategory)}</div>
+                    <div class="text-xs text-teal-100 mt-0.5">Assigned Software Product: <strong class="text-white">${escapeHtml(m.assignedProduct)}</strong></div>
+                  </div>
+                  <div class="text-right text-[11px] text-teal-200">
+                    <div>40-Min Standard / 50-Min DSS</div>
+                    <div>14 Turns • 60% Auto / 40% Dossier</div>
+                  </div>
+                </div>`
+          }
+
           <div class="space-y-2">
-            <div class="text-xs font-bold text-slate-700">Step 1: Select Session Mode</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-stone-100 rounded-lg" role="tablist">
+            <div class="text-xs font-bold text-slate-700">Select Your Session Mode</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-stone-100 rounded-lg" role="tablist">
               <button type="button" data-action="set-mode" data-mode="tutorial"
-                class="py-2.5 px-2.5 rounded-md text-xs font-semibold transition ${isTutorial ? "bg-white text-indigo-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}">
-                1. Guided Tutorial
+                class="py-2.5 px-2 rounded-md text-xs font-semibold transition text-center ${isTutorial ? "bg-white text-indigo-900 shadow-sm ring-1 ring-indigo-200" : "text-slate-600 hover:text-slate-900"}">
+                1. Tutorial
+                ${badgeFor("tutorial")}
               </button>
               <button type="button" data-action="set-mode" data-mode="formative"
-                class="py-2.5 px-2.5 rounded-md text-xs font-semibold transition ${isGuided ? "bg-white text-teal-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}">
+                class="py-2.5 px-2 rounded-md text-xs font-semibold transition text-center ${isGuided ? "bg-white text-teal-900 shadow-sm ring-1 ring-teal-200" : "text-slate-600 hover:text-slate-900"}">
                 2. Guided Practice
+                ${badgeFor("formative")}
               </button>
               <button type="button" data-action="set-mode" data-mode="exam_practice"
-                class="py-2.5 px-2.5 rounded-md text-xs font-semibold transition ${isExamPractice ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}">
+                class="py-2.5 px-2 rounded-md text-xs font-semibold transition text-center ${isExamPractice ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-300" : "text-slate-600 hover:text-slate-900"}">
                 3. Exam Practice
+                ${badgeFor("exam_practice")}
               </button>
               <button type="button" data-action="set-mode" data-mode="summative"
-                class="py-2.5 px-2.5 rounded-md text-xs font-semibold transition ${isSummative ? "bg-white text-amber-950 shadow-sm" : "text-slate-600 hover:text-slate-900"}">
+                class="py-2.5 px-2 rounded-md text-xs font-semibold transition text-center ${isSummative ? "bg-white text-amber-950 shadow-sm ring-1 ring-amber-300" : "text-slate-600 hover:text-slate-900"}">
                 4. Summative Exam
+                ${badgeFor("summative")}
               </button>
             </div>
           </div>
@@ -981,27 +1040,9 @@ function renderSetupGate() {
           </div>
 
           ${
-            isPracticeWithPicker
-              ? `<div class="space-y-2">
-                  <div class="flex items-center justify-between flex-wrap gap-1">
-                    <label for="practice-select" class="text-xs font-bold text-slate-700">Step 2: Choose BIS Practice Scenario</label>
-                    <label class="text-xs text-teal-700 hover:underline cursor-pointer font-medium">
-                      Or load custom .json
-                      <input type="file" id="custom-scenario-input" accept=".json" class="hidden" />
-                    </label>
-                  </div>
-                  ${
-                    state.customScenarioName
-                      ? `<div class="flex items-center justify-between p-2.5 rounded-lg bg-teal-50 border border-teal-200 text-xs">
-                          <span>Custom JSON loaded: <strong>${escapeHtml(state.customScenarioName)}</strong></span>
-                          <button type="button" data-action="clear-custom-json" class="text-rose-700 hover:underline font-medium">Use built-in</button>
-                        </div>`
-                      : `<select id="practice-select" data-action="select-practice-scenario" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-slate-800">
-                          ${PRACTICE_CATALOG.map(
-                            (item) => `<option value="${item.id}" ${state.selectedPracticeId === item.id ? "selected" : ""}>${escapeHtml(item.label)}</option>`
-                          ).join("")}
-                        </select>`
-                  }
+            !isTutorial && !activeModeCfg.enabled && !state.manifestLoading
+              ? `<div class="p-3 rounded-lg bg-stone-100 border border-stone-300 text-xs text-slate-700 font-medium">
+                  This mode has not been opened by your lecturer yet.
                 </div>`
               : ""
           }
@@ -1012,8 +1053,8 @@ function renderSetupGate() {
               : ""
           }
 
-          <button type="button" data-action="open-checkin" ${state.setupLoading ? "disabled" : ""}
-            class="w-full py-3 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition">
+          <button type="button" data-action="open-checkin" ${state.setupLoading || (!isTutorial && (!activeModeCfg.enabled || state.manifestLoading)) ? "disabled" : ""}
+            class="w-full py-3 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-sm transition">
             ${
               state.setupLoading
                 ? "Loading Tutorial…"
@@ -1024,8 +1065,11 @@ function renderSetupGate() {
           </button>
 
           <div class="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Recommended path: Tutorial → Guided Practice → Exam Practice → Summative Exam</span>
-            <button type="button" data-action="toggle-rules" class="text-teal-800 hover:underline font-semibold">Preview Rules</button>
+            <span>Path: Tutorial → Week 4 Guided → Week 5 Exam Practice → Week 6 Exam</span>
+            <div class="flex items-center gap-3">
+              <button type="button" data-action="toggle-rules" class="text-teal-800 hover:underline font-semibold">Preview Rules</button>
+              <a href="./admin.html" class="text-slate-400 hover:text-slate-700">Lecturer Admin</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2185,11 +2229,11 @@ function renderModals() {
             </div>
 
             ${
-              isSummative
+              getModeConfig(state.setupMode).passwordRequired
                 ? `<div>
-                    <label for="checkin-examCode" class="block text-xs font-semibold text-slate-700 mb-1">Summative Exam Access Code</label>
+                    <label for="checkin-examCode" class="block text-xs font-semibold text-slate-700 mb-1">Session Password (provided by lecturer)</label>
                     <input id="checkin-examCode" name="examCode" data-draft-field="draftExamCode" type="text" required autocomplete="off"
-                      value="${escapeHtml(state.draftExamCode)}" placeholder="Enter code from whiteboard (demo: INFO8019-ERP26)"
+                      value="${escapeHtml(state.draftExamCode)}" placeholder="Enter the password on the whiteboard"
                       class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 placeholder:text-slate-400" />
                   </div>`
                 : ""
@@ -2496,25 +2540,6 @@ function render() {
 function attachDynamicListeners() {
   const checkinForm = document.getElementById("checkin-form");
   if (checkinForm) checkinForm.addEventListener("submit", launchSessionFromSetup);
-
-  const customInput = document.getElementById("custom-scenario-input");
-  if (customInput) {
-    customInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (!parsed.stakeholders || !parsed.questions) throw new Error("Invalid scenario JSON structure.");
-        state.customScenarioJson = parsed;
-        state.customScenarioName = parsed.title || file.name;
-        state.setupError = "";
-        render();
-      } catch (err) {
-        state.setupError = err.message || "Could not parse JSON file.";
-        render();
-      }
-    });
-  }
 }
 
 appEl.addEventListener("click", (e) => {
@@ -2574,16 +2599,7 @@ appEl.addEventListener("click", (e) => {
 
   if (action === "set-mode") {
     state.setupMode = target.dataset.mode;
-    if (state.setupMode === "exam_practice" && !state.customScenarioJson) {
-      state.selectedPracticeId = "cyber";
-    } else if (state.setupMode === "formative" && !state.customScenarioJson) {
-      state.selectedPracticeId = "crm";
-    }
     state.setupError = "";
-    render();
-  } else if (action === "clear-custom-json") {
-    state.customScenarioJson = null;
-    state.customScenarioName = "";
     render();
   } else if (action === "select-stakeholder") {
     stopSpeaking();
@@ -2717,3 +2733,4 @@ window.addEventListener("beforeunload", (e) => {
 });
 
 render();
+loadActiveManifest();

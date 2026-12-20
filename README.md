@@ -1,20 +1,16 @@
-# INFO8019 Pre-Sales Discovery Simulator (v2.6)
+# INFO8019 Pre-Sales Discovery Simulator (v3.0 — Public Student Site)
 
-A 100% static, zero-build pre-sales discovery workbench built for **Year 4 BIS** (**INFO8019: Technology Pre-Sales Practice**). Runs directly on **GitHub Pages** with zero backend servers, zero recurring API costs, built-in dyslexia/voice accessibility, and a clear Canvas submission flow.
+Hosted at **`https://fredcreedon.github.io/`**.
 
-## What's New in v2.6
+## What Lives in This Public Repo
+- `index.html`, `css/styles.css`, `js/app.js`, `js/scoring.js`, `js/crypto.js`, `js/storage.js`, `js/speech.js` — Student Pre-Sales Discovery Workbench (Tutorial, Week 4 Guided Practice, Week 5 Exam Practice, Week 6 Summative Exam).
+- `admin.html` & `js/admin.js` — Lecturer Admin Portal (contains **zero secrets**; authenticates via your GitHub Fine-Grained Token directly against your private `info8019-private` repo).
+- `printable-canvas.html` & `INFO8019-Discovery-Canvas-FullPage.pdf` — Full-page double-sided B&W A4 Discovery & Planning Worksheet.
+- `scenarios/tutorial-pos.json` — Open 5-minute Guided Tutorial (*Harbour Bakehouse*, no password).
+- `scenarios/active-manifest.json` + `scenarios/active-week4/5/6.{json|enc}` — Published automatically whenever you click **Save & Publish** in `https://fredcreedon.github.io/admin.html`.
 
-1. **Exact Date/Start/Submit/Elapsed-Time & Overtime Audit Stamps:** Every exported `.html` Dossier header, SHA-256 tamper-evident receipt, and `lecturer-tools.html` CSV now records exact local **Date & Start Time**, **Date & Submission Time**, **Allotted Time (`40m` / `50m +10m DSS`)**, **Actual Time Used**, and **Compliance Status (`ON TIME` / `OVERTIME`)**.
-2. **6 Generic BIS-Familiar System Categories & `assignedProduct` Metadata:** Decouples discovery from vendor lock-in so you can swap the named software product year to year (CRM, Cloud ERP, POS, ITSM, BI/Analytics, or Managed Cybersecurity).
-3. **Standalone Instructor Scenario-Authoring Guide (`INSTRUCTOR-SCENARIO-GUIDE.md`):** Includes an 8-line Case-Design Worksheet and a locked Master Prompt to generate new v2.6 `.json` scenarios without touching HTML or JS.
-4. **Upgraded `private-tools/lecturer-tools.html` (Kept Offline & Gitignored):**
-   - **Tab 1:** AES-256-GCM Exam Encryptor (with optional `assignedProduct` override).
-   - **Tab 2:** Batch Verifier & 60/40 Grader with `Allotted`, `Used`, and `ON TIME / OVERTIME` columns + CSV export.
-   - **Tab 3:** Built-in JSON Scenario Validator (checks orphaned flags, layer balance, and 60-mark calibration).
-   - **Tab 4:** Printable B&W 3-page A4 **Instructor Pack Generator** synced directly to any scenario JSON.
-
-## Publishing to GitHub Pages
-
-1. Copy all files into your local repository clone (overwriting v2.5 files).
-2. Confirm `git status` keeps `private-tools/` excluded via `.gitignore`.
-3. Commit and push to `main`. (`index.html` uses `?v=2.6` cache-busting.)
+## One-Time Setup
+1. Unzip `public-repo-fredcreedon.github.io.zip` into your `fredcreedon.github.io` repo and push to `main`.
+2. Create a **private** GitHub repository named **`info8019-private`**, unzip `private-repo-info8019-private.zip` into it, and push to `main`.
+3. Create a GitHub **Fine-Grained Personal Access Token** scoped ONLY to `fredcreedon.github.io` and `info8019-private` with **Contents: Read and write**.
+4. Open **`https://fredcreedon.github.io/admin.html`**, paste your token, pick 1 of the 6 business types, set your software product and passwords, and click **Save & Publish to GitHub Pages**.

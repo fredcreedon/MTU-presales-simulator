@@ -1,7 +1,7 @@
 // js/storage.js
 // Crash recovery, session factory, accessibility preferences, and formatting utilities
 
-const STORAGE_PREFIX = "info8019_sim_v25";
+const STORAGE_PREFIX = "info8019_sim_v30";
 const A11Y_STORAGE_KEY = "info8019_a11y_prefs_v1";
 
 export const DEFAULT_A11Y_PREFS = {
@@ -74,7 +74,7 @@ export function createInitialSession({
   const startInBrief = !scenario.isTutorial;
 
   return {
-    schemaVersion: "2.5",
+    schemaVersion: "3.0",
     scenarioId: scenario.id,
     studentId: studentId.trim().toUpperCase(),
     studentName: studentName.trim(),
@@ -114,7 +114,7 @@ export function loadSession(scenarioId, studentId, mode) {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed?.schemaVersion === "2.5" ? parsed : null;
+    return parsed?.schemaVersion === "3.0" ? parsed : null;
   } catch {
     return null;
   }

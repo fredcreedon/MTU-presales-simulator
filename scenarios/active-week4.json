@@ -1,7 +1,7 @@
 {
   "id": "munstertech-crm-v2",
   "title": "MunsterTech Staffing \u2014 Cloud CRM & Pipeline Analytics",
-  "version": "2.6",
+  "version": "3.0",
   "timing": {
     "examMinutes": 40,
     "extendedMinutes": 50,
@@ -32,8 +32,7 @@
       "constraints": 85,
       "bantEvidence": 45,
       "verdictRationale": 130
-    },
-    "expectedVerdict": "CONDITIONAL"
+    }
   },
   "stakeholders": [
     {
@@ -771,5 +770,7 @@
     }
   ],
   "systemCategory": "CRM & Sales Platform",
-  "assignedProduct": "Assigned CRM Platform (e.g. Salesforce Sales Cloud / HubSpot)"
+  "assignedProduct": "Salesforce Sales Cloud",
+  "weekSlot": "week4",
+  "auditSalt": "c5dc6c9f87b70c7cce36c61a6fabf037"
 }

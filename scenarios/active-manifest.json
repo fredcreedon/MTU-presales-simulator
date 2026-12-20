@@ -1,0 +1,28 @@
+{
+  "version": "3.0",
+  "semesterLabel": "2026/27",
+  "packId": "crm",
+  "systemCategory": "CRM & Sales Platform",
+  "assignedProduct": "Salesforce Sales Cloud",
+  "publishedAtIso": "2026-12-20T13:47:00Z",
+  "modes": {
+    "formative": {
+      "enabled": true,
+      "passwordRequired": false,
+      "file": "./scenarios/active-week4.json",
+      "scenarioId": "munstertech-crm-v2"
+    },
+    "exam_practice": {
+      "enabled": true,
+      "passwordRequired": true,
+      "file": "./scenarios/active-week5.enc",
+      "scenarioId": "atlantic-medsupply-crm-w5"
+    },
+    "summative": {
+      "enabled": true,
+      "passwordRequired": true,
+      "file": "./scenarios/active-week6.enc",
+      "scenarioId": "shannon-packaging-crm-w6"
+    }
+  }
+}

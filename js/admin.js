@@ -2,7 +2,7 @@
 // Private Lecturer Setup, Publishing, Batch Grading & Printable Crib-Sheet Portal (v3.0)
 // Uses GitHub Two-Repo Architecture:
 //   - Private Repo (info8019-private): stores all 6 business packs + semester-config.json (passwords & audit salts)
-//   - Public Repo (fredcreedon.github.io): receives ONLY active-manifest.json + encrypted/published student scenarios
+//   - Public Repo (MTU-presales-simulator): receives ONLY active-manifest.json + encrypted/published student scenarios
 
 import { evaluateSession } from "./scoring.js";
 import {
@@ -17,12 +17,42 @@ import { escapeHtml } from "./storage.js";
 const rootEl = document.getElementById("admin-app");
 const AUTH_STORAGE_KEY = "info8019_admin_gh_auth_v3";
 
+function detectGitHubPagesRepo() {
+  let owner = "fredcreedon";
+  let publicRepo = "MTU-presales-simulator";
+  try {
+    const host = window.location.hostname || "";
+    const segs = (window.location.pathname || "").split("/").filter(Boolean);
+    if (host.endsWith(".github.io")) {
+      owner = host.replace(/\.github\.io$/i, "") || owner;
+      // Project site (e.g. /MTU-presales-simulator/admin.html) vs user site (/admin.html)
+      if (segs.length >= 1 && !segs[0].endsWith(".html")) {
+        publicRepo = segs[0];
+      } else {
+        publicRepo = `${owner}.github.io`;
+      }
+    }
+  } catch {
+    // fallback to defaults
+  }
+  return { owner, publicRepo };
+}
+
+function getLiveStudentSiteUrl(owner, publicRepo) {
+  if (publicRepo.toLowerCase() === `${owner}.github.io`.toLowerCase()) {
+    return `https://${owner}.github.io/`;
+  }
+  return `https://${owner}.github.io/${publicRepo}/`;
+}
+
+const detected = detectGitHubPagesRepo();
+
 const state = {
   connected: false,
   connecting: false,
   authError: "",
-  owner: "fredcreedon",
-  publicRepo: "fredcreedon.github.io",
+  owner: detected.owner,
+  publicRepo: detected.publicRepo,
   privateRepo: "info8019-private",
   token: "",
   rememberToken: false,
@@ -63,7 +93,11 @@ try {
   const savedAuth = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
   if (savedAuth) {
     state.owner = savedAuth.owner || state.owner;
-    state.publicRepo = savedAuth.publicRepo || state.publicRepo;
+    // Prefer auto-detected project repo if previously cached default doesn't match hosted path
+    state.publicRepo =
+      savedAuth.publicRepo && savedAuth.publicRepo !== `${state.owner}.github.io`
+        ? savedAuth.publicRepo
+        : detected.publicRepo;
     state.privateRepo = savedAuth.privateRepo || state.privateRepo;
     state.token = savedAuth.token || "";
     state.rememberToken = Boolean(savedAuth.token);
@@ -391,7 +425,8 @@ async function handlePublishSemester() {
     state.gradePackId = cfg.activePackId;
     state.cribPackId = cfg.activePackId;
     state.publishing = false;
-    state.publishSuccessMsg = `Published successfully! Live student site https://${state.owner}.github.io/ will reflect "${cfg.systemCategory} — ${cfg.assignedProduct}" within ~45–60 seconds.`;
+    const liveUrl = getLiveStudentSiteUrl(state.owner, state.publicRepo);
+    state.publishSuccessMsg = `Published successfully! Live student site ${liveUrl} will reflect "${cfg.systemCategory} — ${cfg.assignedProduct}" within ~45–60 seconds.`;
     render();
   } catch (err) {
     state.publishing = false;

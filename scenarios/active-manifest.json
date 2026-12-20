@@ -1,28 +1,28 @@
 {
   "version": "3.0",
   "semesterLabel": "2026/27",
-  "packId": "crm",
-  "systemCategory": "CRM & Sales Platform",
-  "assignedProduct": "Salesforce Sales Cloud",
-  "publishedAtIso": "2026-12-20T13:47:00Z",
+  "packId": "pos",
+  "systemCategory": "Omnichannel POS & Retail",
+  "assignedProduct": "Shopify POS",
+  "publishedAtIso": "2026-12-20T21:40:58.192Z",
   "modes": {
     "formative": {
       "enabled": true,
       "passwordRequired": false,
       "file": "./scenarios/active-week4.json",
-      "scenarioId": "munstertech-crm-v2"
+      "scenarioId": "wild-atlantic-pos-w4"
     },
     "exam_practice": {
       "enabled": true,
       "passwordRequired": true,
       "file": "./scenarios/active-week5.enc",
-      "scenarioId": "atlantic-medsupply-crm-w5"
+      "scenarioId": "emerald-pharmacy-pos-w5"
     },
     "summative": {
       "enabled": true,
       "passwordRequired": true,
       "file": "./scenarios/active-week6.enc",
-      "scenarioId": "shannon-packaging-crm-w6"
+      "scenarioId": "harbour-garden-pos-w6"
     }
   }
 }

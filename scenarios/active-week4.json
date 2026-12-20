@@ -1,7 +1,9 @@
 {
-  "id": "munstertech-crm-v2",
-  "title": "MunsterTech Staffing \u2014 Cloud CRM & Pipeline Analytics",
+  "id": "wild-atlantic-pos-w4",
+  "title": "Wild Atlantic Outdoors — Omnichannel POS & Stock Sync",
   "version": "3.0",
+  "systemCategory": "Omnichannel POS & Retail",
+  "weekSlot": "week4",
   "timing": {
     "examMinutes": 40,
     "extendedMinutes": 50,
@@ -10,13 +12,13 @@
     "minutesPerTurn": 2
   },
   "brief": {
-    "companyName": "MunsterTech Staffing & Recruitment Ltd.",
-    "sector": "B2B Tech & Pharma Recruitment Services (45 Staff \u2014 Cork & Limerick)",
-    "snapshot": "MunsterTech Staffing places specialist IT, engineering, and pharma contractors across Munster. After doubling headcount to 45 employees\u2014including 24 account managers and recruiters\u2014their reliance on personal Excel trackers, shared Outlook inboxes, and a legacy SQL contact database is breaking down. Leadership invited your pre-sales team for a 45-minute discovery session across Sales, IT/Compliance, and Finance to evaluate a modern Cloud CRM and sales analytics platform. Your goal is to diagnose business pain, uncover technical and GDPR risks, qualify BANT, and recommend a realistic next step.",
+    "companyName": "Wild Atlantic Outdoors Ltd.",
+    "sector": "Outdoor Apparel & Footwear Retail (5 Stores — Cork, Kerry & Clare)",
+    "snapshot": "Wild Atlantic Outdoors runs five high-street outdoor gear stores alongside a growing e-commerce store. While online sales boomed, their five store tills still run legacy standalone software that never talks to the webstore in real time. Management wants a modern Omnichannel POS platform to unify stock, eliminate overselling, and streamline part-time staff onboarding.",
     "publicDrivers": [
-      "Grew from 20 to 45 staff across Cork and Limerick offices over two years",
-      "Expanding into enterprise pharma staffing contracts requiring stricter client reporting",
-      "High recruiter turnover in the sector makes retaining client history business-critical"
+      "Online orders now represent 32% of turnover across 4,500 seasonal clothing/footwear SKUs",
+      "High summer tourist footfall relies heavily on seasonal student staff",
+      "Customers increasingly expect click-and-collect, digital receipts, and effortless returns"
     ]
   },
   "scoring": {
@@ -36,54 +38,54 @@
   },
   "stakeholders": [
     {
-      "id": "sales",
-      "name": "Niamh O'Sullivan",
-      "role": "Head of Sales & Accounts",
-      "department": "Commercial",
-      "initials": "NO",
+      "id": "ops",
+      "name": "Laura Cronin",
+      "role": "Retail Operations Manager",
+      "department": "Stores & E-Commerce",
+      "initials": "LC",
       "accentColor": "#0f766e",
       "initialRapport": 55,
-      "openingGreeting": "Thanks for coming in. My 24 account managers are flat out chasing placements, but our pipeline visibility is a mess. Happy to tell you how the team is working day to day."
+      "openingGreeting": "Hi! Between five coastal stores and our webstore, cancelling online orders because a jacket just sold in Killarney is driving my managers mad."
     },
     {
       "id": "it",
-      "name": "Cian Murphy",
-      "role": "IT & Data Compliance Lead",
-      "department": "Information Systems",
-      "initials": "CM",
+      "name": "Shane Barry",
+      "role": "IT & E-Commerce Coordinator",
+      "department": "Digital & IT",
+      "initials": "SB",
       "accentColor": "#334155",
       "initialRapport": 45,
-      "openingGreeting": "Hi\u2014just to be straight with you, our last software vendor promised a two-week plug-and-play rollout and left us with a data migration headache. Let's keep this grounded in real requirements."
+      "openingGreeting": "Hey—I manage our webstore and all five shop tills solo. Whatever POS we pick must be cloud-native and dead simple to support."
     },
     {
       "id": "fin",
-      "name": "Eoin Walsh",
-      "role": "Financial Controller",
+      "name": "Paula O'Shea",
+      "role": "Finance Manager",
       "department": "Finance",
-      "initials": "EW",
+      "initials": "PO",
       "accentColor": "#92400e",
       "initialRapport": 45,
-      "openingGreeting": "I have another meeting at the top of the hour, so let's focus on commercial substance. Every SaaS tool looks cheap per user until add-ons and consulting days double the bill."
+      "openingGreeting": "Morning. Retail margins get eaten alive by hidden card-processing markups and clunky end-of-day reconciliations—let's stay focused on real costs."
     }
   ],
   "questions": [
     {
-      "id": "crm_s1",
-      "stakeholderId": "sales",
+      "id": "pos4_o1",
+      "stakeholderId": "ops",
       "topic": "operations",
-      "text": "How do your account managers currently log client leads, follow-ups, and active placement opportunities each week?",
+      "text": "How do your five stores currently track stock against your webstore and handle inter-store transfers?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Mostly in personal Excel sheets and Outlook folders. Every Thursday afternoon each rep copies their open deals into a master spreadsheet on SharePoint so I can compile Friday's pipeline report for the Managing Director. It was manageable with six reps, not twenty-four across two offices.",
+      "response": "Each store has its own local till PC. At 6 PM every evening store managers email CSV stock sheets to head office, and someone updates webstore quantities manually the next morning—usually twelve hours behind actual sales.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_s1",
-          "text": "24 reps track leads in personal Excel sheets and Outlook, manually copying deals into SharePoint every Thursday for Friday pipeline reports.",
+          "id": "pos4_pq_o1",
+          "text": "Five local till PCs email CSV stock sheets each evening for manual webstore updates 12 hours late.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_excel_baseline"
+        "pos4_baseline"
       ],
       "evaluation": {
         "spin": "S",
@@ -96,26 +98,26 @@
           "qualification": 0,
           "discipline": 1
         },
-        "coachingFeedback": "Clean Situation baseline. Keep Situation questions under 3 total so you spend your turn budget on Problem, Implication, and Need-Payoff."
+        "coachingFeedback": "Clear Situation opener establishing the current workflow. Keep Situation questions brief (3 max) so you move into Problem and Implication."
       }
     },
     {
-      "id": "crm_s2",
-      "stakeholderId": "sales",
+      "id": "pos4_o2",
+      "stakeholderId": "ops",
       "topic": "operations",
-      "text": "Where does running sales out of personal spreadsheets and Outlook break down most visibly for your team and clients?",
+      "text": "Where does that 12-hour stock lag break down most visibly for store teams and online shoppers?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Two embarrassing ways. First, two different reps regularly pitch the exact same hiring manager at a pharma client in the same week because nobody can see shared touchpoints. Second, when a recruiter leaves\u2014and three left last year\u2014their client notes and candidate shortlists sit locked inside personal Excel files and old emails.",
+      "response": "Every weekend we oversell popular hiking boots online that already walked out of a shop—forcing embarrassing cancellation emails and manual refunds. Store staff also share one 'MANAGER1' login at the counter to speed up exchanges and jot customer return phone numbers in a paper ledger.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_s2",
-          "text": "Reps accidentally double-pitch the same client hiring managers, and when staff leave, client history stays locked in personal spreadsheets and Outlook.",
+          "id": "pos4_pq_o2",
+          "text": "Weekend webstore overselling forces cancellations/refunds; staff share 'MANAGER1' till login and log return phone numbers in paper books.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_siloed_data"
+        "pos4_core_pain"
       ],
       "evaluation": {
         "spin": "P",
@@ -128,17 +130,17 @@
           "qualification": 2,
           "discipline": 1.5
         },
-        "coachingFeedback": "Strong Problem question! Exposing personal spreadsheets and departing-rep data loss unlocks Layer 2 follow-ups with both Niamh and IT/Compliance."
+        "coachingFeedback": "Strong Problem question! Uncovering concrete operational failure unlocks deeper Layer 2 follow-ups with both Operations/Sales and IT."
       }
     },
     {
-      "id": "crm_s3",
-      "stakeholderId": "sales",
+      "id": "pos4_o3",
+      "stakeholderId": "ops",
       "topic": "operations",
-      "text": "How many offices and account managers do you currently have in Munster?",
+      "text": "How many retail stores and clothing SKUs do you operate right now?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Two offices\u2014Cork and Limerick\u2014with twenty-four sales and recruitment consultants. That was already covered in our background brief, so let's move on to the actual bottlenecks.",
+      "response": "Five stores across Cork, Kerry, and Clare with 4,500 SKUs—as noted in our brief.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -152,26 +154,26 @@
           "qualification": 0,
           "discipline": 0
         },
-        "coachingFeedback": "Wasted Situation question\u2014that headcount was already in the Pre-Call Brief."
+        "coachingFeedback": "Low-value Situation fact already covered in the Pre-Call Brief. Save scarce turns for Problem and Implication probes."
       }
     },
     {
-      "id": "crm_s4",
-      "stakeholderId": "sales",
+      "id": "pos4_o4",
+      "stakeholderId": "ops",
       "topic": "commercials",
-      "text": "Who needs to sign off on a CRM investment, and how do Sales, IT, and Finance make that decision together?",
+      "text": "Who needs to sign off on a new Omnichannel POS platform?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "I sponsor the commercial requirements and my team won't adopt a clunky tool, so I hold usability sign-off. Eoin in Finance controls software budgets over \u20ac12,000 before taking a paper to our Managing Director, and Cian has formal veto on GDPR and system integrations.",
+      "response": "I own store floor usability and click-and-collect workflow. Paula and our Owner approve spend above €10,000, and Shane signs off on e-commerce sync and till security.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_s4",
-          "text": "Sales owns usability sign-off, Finance controls budgets >\u20ac12k before MD approval, and IT holds formal veto on GDPR and integrations.",
+          "id": "pos4_pq_o4",
+          "text": "Retail Ops owns floor usability, Finance/Owner approve >€10k, and IT owns webstore sync and security.",
           "suggestedBox": "bant"
         }
       ],
       "unlocksFlags": [
-        "crm_authority_mapped"
+        "pos4_auth"
       ],
       "evaluation": {
         "spin": "S",
@@ -184,17 +186,17 @@
           "qualification": 3,
           "discipline": 1
         },
-        "coachingFeedback": "Solid Authority mapping\u2014you now know the exact three-way buying committee governance."
+        "coachingFeedback": "Clean Authority mapping—you clarified how Operations, IT, and Finance share approval and veto rights."
       }
     },
     {
-      "id": "crm_s5",
-      "stakeholderId": "sales",
+      "id": "pos4_o5",
+      "stakeholderId": "ops",
       "topic": "tech_compliance",
-      "text": "Our Cloud CRM has AI email drafting and automated LinkedIn bots\u2014can I show you a quick 15-minute product demo now?",
+      "text": "Our POS includes AI fashion-trend forecasting and automated Instagram ads—want a live demo right now?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Please don't. The last rep who pitched AI outreach bots hadn't even asked how our recruiters log calls or what GDPR rules apply to candidate data in Ireland. Understand our workflow before pitching features.",
+      "response": "We don't need Instagram bots—we need accurate hiking-boot stock counts across five shops first. Slow down and ask about our real issues.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -208,26 +210,26 @@
           "qualification": 0,
           "discipline": -3
         },
-        "coachingFeedback": "Trap: Premature pitching! Pushing AI buzzwords and a demo before diagnosing pain destroys trust."
+        "coachingFeedback": "Trap: Premature pitching! Pushing a product demo or big-bang promise before completing discovery damages credibility and rapport."
       }
     },
     {
-      "id": "crm_s6",
-      "stakeholderId": "sales",
+      "id": "pos4_o6",
+      "stakeholderId": "ops",
       "topic": "commercials",
-      "text": "If every rep had a single live view of client accounts and automated Microsoft 365 email logging, what would that change for your team?",
+      "text": "If all five stores and your webstore shared one live stock pool with 2-hour click-and-collect, what would that unlock?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "My reps would get back almost a full morning a week currently wasted on admin and Thursday copy-pasting, and new hires could pick up warm accounts in days instead of months. I could finally give the MD an accurate 90-day revenue forecast instead of guessing.",
+      "response": "We could fulfil online orders straight from any store's shelves instead of holding dead buffer stock, cut refund admin completely, and let shoppers return online buys in-store in seconds.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_s6",
-          "text": "Reps would save a morning per week in admin, onboard faster onto warm accounts, and give leadership an accurate 90-day forecast.",
+          "id": "pos4_pq_o6",
+          "text": "Unified stock would enable ship-from-store, eliminate overselling refunds, and enable instant in-store returns.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_need_payoff"
+        "pos4_need_payoff"
       ],
       "evaluation": {
         "spin": "N",
@@ -240,28 +242,28 @@
           "qualification": 2,
           "discipline": 1
         },
-        "coachingFeedback": "Effective Need-Payoff question\u2014Niamh articulated the business value in her own words."
+        "coachingFeedback": "Effective Need-Payoff question—the stakeholder articulated the strategic upside in their own words."
       }
     },
     {
-      "id": "crm_s_l2_1",
-      "stakeholderId": "sales",
+      "id": "pos4_ol2_1",
+      "stakeholderId": "ops",
       "topic": "operations",
-      "text": "Following up on those departing reps and double-pitched accounts\u2014have you quantified how much placement revenue or productive time that cost over the past year?",
+      "text": "Following up on those cancelled online orders, manual reconciliations, and trapped stock—have you estimated the annual cost?",
       "layer": 2,
       "requiresFlags": [
-        "crm_siloed_data"
+        "pos4_core_pain"
       ],
-      "response": "Yes, I audited it last quarter. When two senior recruiters left, we lost track of four active client renewals worth roughly \u20ac55,000 in placement fees. Add 24 reps losing three hours every week to manual spreadsheet updates\u2014conservatively \u20ac30,000 in wasted sales capacity\u2014and our status quo is costing around \u20ac85,000 a year.",
+      "response": "Yes—last year we refunded €29,000 in oversold online orders (losing €12,000 in direct margin plus ad spend), burnt 20 hours a week on manual CSV stock updates and Z-read re-keying (€24,000), and discounted €18,000 in trapped end-of-season store sizes we couldn't move online. Roughly €54,000 a year.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_sl2_1",
-          "text": "Lost renewals after rep departures (\u20ac55k) plus manual reporting admin (\u20ac30k) cost MunsterTech roughly \u20ac85,000/year.",
+          "id": "pos4_pq_ol2_1",
+          "text": "Oversold margin loss (€12k), manual stock/Z-read admin (€24k), and trapped markdowns (€18k) cost €54,000/yr.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_cost_quantified"
+        "pos4_cost_quant"
       ],
       "evaluation": {
         "spin": "I",
@@ -274,28 +276,28 @@
           "qualification": 2.5,
           "discipline": 1.5
         },
-        "coachingFeedback": "High-impact Implication follow-up! Quantifying \u20ac85k/yr in concrete commercial losses unlocks the real budget conversation with Finance."
+        "coachingFeedback": "High-impact Implication follow-up! Quantifying annual financial losses unlocks Finance's real budget conversation."
       }
     },
     {
-      "id": "crm_s_l2_2",
-      "stakeholderId": "sales",
+      "id": "pos4_ol2_2",
+      "stakeholderId": "ops",
       "topic": "tech_compliance",
-      "text": "Cian noted that messy legacy records often cause reps to abandon new software\u2014what usability or accessibility needs would guarantee all 24 staff actually adopt the CRM?",
+      "text": "Shane noted solo IT support and seasonal peaks—what usability or accessibility requirements are critical for your store staff?",
       "layer": 2,
       "requiresFlags": [
-        "crm_it_migration_risk"
+        "pos4_it_risk"
       ],
-      "response": "Huge point. Half my reps work hybrid or on the road visiting client sites, and two senior recruiters rely on screen magnification and keyboard shortcuts due to visual impairments. If the CRM isn't WCAG 2.1 AA accessible, mobile-friendly, and integrated straight inside Outlook so reps aren't double-keying, adoption will collapse within a month.",
+      "response": "We hire 20 seasonal university students every May—if the till takes more than 15 minutes to learn, queues build up fast. We also have two permanent staff with dyslexia, so screens need clean icon tiles, high contrast, and plain-English prompts.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_sl2_2",
-          "text": "CRM must meet WCAG 2.1 AA accessibility (screen magnification/keyboard nav), work on mobile, and sync natively with Outlook to prevent double-keying.",
+          "id": "pos4_pq_ol2_2",
+          "text": "Till UI must be learnable in <15 mins for seasonal staff with clean high-contrast, dyslexia-friendly icon tiles.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_accessibility_req"
+        "pos4_a11y"
       ],
       "evaluation": {
         "spin": "I",
@@ -308,26 +310,26 @@
           "qualification": 2.5,
           "discipline": 1.5
         },
-        "coachingFeedback": "Great cross-stakeholder probe! Surfacing WCAG accessibility and Outlook workflow adoption criteria prevents a failed rollout."
+        "coachingFeedback": "Strong cross-stakeholder probe! Surfacing real accessibility, usability, and workforce adoption needs prevents rollout failure."
       }
     },
     {
-      "id": "crm_it1",
+      "id": "pos4_i1",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "What core business systems do you currently run across email, contact tracking, and invoicing?",
+      "text": "What tech stack currently powers your webstore, tills, and accounting?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "We are a Microsoft 365 shop for email, Teams, and SharePoint. Client records sit in a 10-year-old on-premise SQL database, and Finance runs Xero for contractor billing and invoicing. Nothing currently syncs between Sales and Xero except manual email handovers.",
+      "response": "An online e-commerce storefront, five Windows 10 PCs running legacy till software with standalone card terminals, and Xero for head-office accounting.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_it1",
-          "text": "Microsoft 365 + 10-year-old on-premise SQL database + Xero accounting; zero automated sync between Sales and Finance.",
+          "id": "pos4_pq_i1",
+          "text": "E-commerce storefront, 5 legacy Windows till PCs with unlinked card terminals, and Xero accounting.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_it_stack"
+        "pos4_stack"
       ],
       "evaluation": {
         "spin": "S",
@@ -340,26 +342,26 @@
           "qualification": 1.5,
           "discipline": 1
         },
-        "coachingFeedback": "Concise technical Situation baseline\u2014maps Microsoft 365, legacy SQL, and Xero."
+        "coachingFeedback": "Concise technical Situation baseline mapping existing systems and integrations."
       }
     },
     {
-      "id": "crm_it2",
+      "id": "pos4_i2",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "What data migration or system integration challenges worry you most about moving off that legacy SQL database into a Cloud CRM?",
+      "text": "What technical integration or store-infrastructure constraints worry you most?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Two major headaches. First, that legacy SQL database has about 18,000 records with massive duplication\u2014migrating dirty data straight into a new CRM will poison user trust on day one. Second, any new CRM must support native Microsoft Entra ID SSO and push approved placement deals cleanly into Xero via standard APIs, with zero brittle custom code for my two-person team to babysit.",
+      "response": "Two essentials: our Dingle and West Cork stores suffer occasional broadband flickers—so the POS MUST queue offline card/cash sales safely. Also, tills must sync SKU variants (size/colour matrices) natively with our webstore and push clean daily journals straight to Xero.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_it2",
-          "text": "18,000 legacy SQL records have heavy duplication needing cleanup; CRM must support Entra ID SSO and native Xero API integration without custom code.",
+          "id": "pos4_pq_i2",
+          "text": "Needs offline POS failover for coastal broadband drops, native size/colour variant sync with webstore, and automated Xero journals.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_it_migration_risk"
+        "pos4_it_risk"
       ],
       "evaluation": {
         "spin": "P",
@@ -372,26 +374,26 @@
           "qualification": 3,
           "discipline": 1.5
         },
-        "coachingFeedback": "Strong technical Problem question! Surfacing dirty data migration and Xero/Entra integration constraints built strong credibility with IT and unlocked an adoption follow-up with Niamh."
+        "coachingFeedback": "Strong technical Problem question! Respecting real infrastructure constraints built credibility with IT and unlocked a usability follow-up with Operations/Sales."
       }
     },
     {
-      "id": "crm_it3",
+      "id": "pos4_i3",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "Are enterprise clients asking you for any ESG, vendor sustainability, or responsible-AI assurances during supplier onboarding?",
+      "text": "Are outdoor-brand partners or customers pushing for paperless receipts or circular-retail tracking?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Yes\u2014our three biggest multinational pharma clients added supplier sustainability and ethical-AI sections to their annual vendor audits this year. We have to confirm our cloud software runs in EU-based renewable-powered data centres and that no candidate or client personal data is ever used to train third-party AI models.",
+      "response": "Yes—our eco-conscious outdoor customers hate 30cm thermal paper receipts (we burn 90,000 paper rolls/slips a year), and two flagship outdoor clothing brands now ask stockists to track repair/trade-in items under circular-retail targets.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_it3",
-          "text": "Enterprise pharma clients require EU low-carbon cloud hosting and contractual guarantees that personal data is never used to train third-party AI.",
+          "id": "pos4_pq_i3",
+          "text": "Customers want paperless e-receipts (cutting 90k thermal slips/yr) and flagship brands request repair/trade-in tracking.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_esg_ai_mandate"
+        "pos4_esg"
       ],
       "evaluation": {
         "spin": "P",
@@ -404,17 +406,17 @@
           "qualification": 3,
           "discipline": 1.5
         },
-        "coachingFeedback": "Sharp discovery! Uncovering enterprise pharma requirements around green EU cloud hosting and ethical AI governance unlocks a commercial risk follow-up with Finance."
+        "coachingFeedback": "Sharp discovery! Uncovering sustainability/ESG or green-hosting requirements unlocked a commercial exposure follow-up with Finance."
       }
     },
     {
-      "id": "crm_it4",
+      "id": "pos4_i4",
       "stakeholderId": "it",
       "topic": "commercials",
-      "text": "What exact annual budget has Finance approved for CRM software licenses?",
+      "text": "What exact budget has Paula approved for new POS software and hardware?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Wrong person\u2014I evaluate security, integrations, and admin overhead. Eoin owns all commercial budgets and ROI thresholds.",
+      "response": "Check budgets with Paula—I only spec technical compatibility and hardware reuse.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -428,17 +430,17 @@
           "qualification": 0,
           "discipline": -2
         },
-        "coachingFeedback": "Trap: Role mismatch. Save budget questions for Finance."
+        "coachingFeedback": "Trap: Role mismatch. Save capital budget questions for Finance."
       }
     },
     {
-      "id": "crm_it5",
+      "id": "pos4_i5",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "Do you follow GDPR rules for your client and candidate database?",
+      "text": "Are your current till logins compliant with GDPR and internal audit rules?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Of course we have a written GDPR policy on SharePoint. Whether daily spreadsheet habits match it is a different story.",
+      "response": "Not really—shared counter logins make auditing refunds pretty much impossible.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -452,26 +454,26 @@
           "qualification": 0.5,
           "discipline": -1
         },
-        "coachingFeedback": "Closed yes/no question\u2014ask open-ended probes about actual data workflows to uncover real compliance gaps."
+        "coachingFeedback": "Closed yes/no question yielding only a surface answer. Use open-ended probes tied to actual workflows."
       }
     },
     {
-      "id": "crm_it6",
+      "id": "pos4_i6",
       "stakeholderId": "it",
       "topic": "operations",
-      "text": "If we ran a structured pilot before committing to a full migration, what technical proof points would give you confidence to sign off?",
+      "text": "What quick pre-rollout validation would give you total confidence to sign off?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Give me a 3-week sandbox pilot with five Cork recruiters: prove Entra ID SSO, test automated Outlook logging and Xero invoice-trigger sync on cleaned sample data, and hand over your Data Processing Agreement plus automated GDPR retention rules. Hit those four gates and I will sign off.",
+      "response": "Run a 2-week single-store pilot in our Cork flagship: test unplugging broadband for offline failover, verify instant webstore size/colour stock deduction, confirm Xero daily sync, and enforce individual 4-digit staff PINs.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_it6",
-          "text": "3-week sandbox pilot with 5 recruiters proving Entra SSO, Outlook/Xero sync on clean data, DPA, and automated GDPR retention rules.",
+          "id": "pos4_pq_i6",
+          "text": "2-week Cork store pilot proving offline failover, instant webstore variant sync, Xero journals, and individual staff PINs.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_it_poc_gates"
+        "pos4_poc"
       ],
       "evaluation": {
         "spin": "N",
@@ -484,28 +486,28 @@
           "qualification": 2,
           "discipline": 1.5
         },
-        "coachingFeedback": "Excellent Need-Payoff! Cian just handed you the exact acceptance criteria for a Conditional Proof of Concept."
+        "coachingFeedback": "Textbook Need-Payoff for a technical gatekeeper—IT just handed you the exact acceptance criteria for a low-risk pilot."
       }
     },
     {
-      "id": "crm_it_l2_1",
+      "id": "pos4_il2_1",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "Niamh mentioned recruiters keep client contacts and candidate shortlists in personal Excel files and old Outlook folders\u2014what GDPR exposure does that create?",
+      "text": "Laura noted staff share 'MANAGER1' till logins and log customer return phone numbers in paper ledgers—what GDPR exposure does that create?",
       "layer": 2,
       "requiresFlags": [
-        "crm_siloed_data"
+        "pos4_core_pain"
       ],
-      "response": "That keeps me awake at night. Candidate CVs and personal contact details sit in dozens of unmanaged spreadsheets with zero retention timers\u2014some over four years old. Last month a candidate filed a GDPR Subject Access and Erasure Request, and it took me twelve hours hunting through shared drives and old inboxes to prove deletion. Any CRM must enforce automated consent tracking, role-based access, and 24-month purge workflows.",
+      "response": "Clear GDPR Article 32 gap—paper return ledgers sitting on shop counters expose customer names, addresses, and phone numbers to anyone walking by, and shared 'MANAGER1' logins leave refund overrides completely unaudited. We need individual staff PINs, role-based refund caps, and encrypted digital customer profiles.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_itl2_1",
-          "text": "Unmanaged spreadsheets hold 4-year-old candidate CVs with no retention timers; a single GDPR erasure request took 12 hours. CRM needs automated consent & 24-month purge workflows.",
+          "id": "pos4_pq_il2_1",
+          "text": "Counter paper ledgers expose customer PII and shared 'MANAGER1' logins leave refunds unaudited (GDPR Art. 32); needs individual PINs & digital profiles.",
           "suggestedBox": "constraints"
         }
       ],
       "unlocksFlags": [
-        "crm_gdpr_exposure"
+        "pos4_gdpr"
       ],
       "evaluation": {
         "spin": "I",
@@ -518,29 +520,29 @@
           "qualification": 3.5,
           "discipline": 2
         },
-        "coachingFeedback": "Outstanding cross-stakeholder Implication probe! Linking Niamh's spreadsheet habit to Cian exposed a major GDPR Subject Access / retention compliance risk."
+        "coachingFeedback": "Outstanding cross-stakeholder Implication probe! Linking operational habits to IT uncovered a critical hidden GDPR/data-privacy blocker."
       }
     },
     {
-      "id": "crm_it_l2_2",
+      "id": "pos4_il2_2",
       "stakeholderId": "it",
       "topic": "tech_compliance",
-      "text": "Between cleaning those 18,000 legacy records and handling enterprise vendor audits, what happens if you stay on the current setup for another year?",
+      "text": "If you leave the legacy Windows tills and manual CSV sync running another summer, what breaks for IT?",
       "layer": 2,
       "requiresFlags": [
-        "crm_it_migration_risk",
-        "crm_esg_ai_mandate"
+        "pos4_it_risk",
+        "pos4_esg"
       ],
-      "response": "My team already spends two days a week fixing broken SharePoint sheets and answering client security questionnaires manually. Without centralised audit logs and clean data governance, we are one failed pharma vendor audit away from losing preferred-supplier status.",
+      "response": "I already spend 10 hours a week fixing broken stock imports and troubleshooting freezing till PCs on Saturdays. One failed till in July peak costs thousands in walk-aways.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_itl2_2",
-          "text": "IT spends 2 days/week fixing broken spreadsheets and manual security questionnaires; risking preferred-supplier status on pharma audits.",
+          "id": "pos4_pq_il2_2",
+          "text": "Fixing legacy till crashes and CSV imports eats 10 hrs/wk and risks peak-summer downtime.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_it_strain"
+        "pos4_it_strain"
       ],
       "evaluation": {
         "spin": "I",
@@ -553,26 +555,26 @@
           "qualification": 2,
           "discipline": 1
         },
-        "coachingFeedback": "Strong Implication question linking IT workload directly to commercial audit risk."
+        "coachingFeedback": "Strong Implication question linking IT workload strain directly to operational and audit risk."
       }
     },
     {
-      "id": "crm_f1",
+      "id": "pos4_f1",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "How does MunsterTech typically evaluate new SaaS investments in terms of Total Cost of Ownership and payback period?",
+      "text": "How do you evaluate a retail POS upgrade in terms of 3-year TCO and payback?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "We are cash-generative, but we run tight margins on contractor placements. For any commercial software rollout, I need a transparent 3-year TCO\u2014licenses, data cleanup, and training included\u2014with realistic payback inside 12 months backed by recovered revenue or measurable time savings.",
+      "response": "We have healthy summer cash flow and are ready to move if the 3-year TCO is transparent—software, hardware, and card-processing rates included—and pays back inside 12 months.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_f1",
-          "text": "Finance requires transparent 3-year TCO (licenses, migration, training) with payback inside 12 months.",
+          "id": "pos4_pq_f1",
+          "text": "Ready to invest with transparent 3-year TCO (software, hardware, payment rates) and <12-month payback.",
           "suggestedBox": "bant"
         }
       ],
       "unlocksFlags": [
-        "crm_roi_criteria"
+        "pos4_roi"
       ],
       "evaluation": {
         "spin": "S",
@@ -585,17 +587,17 @@
           "qualification": 2.5,
           "discipline": 1.5
         },
-        "coachingFeedback": "Smart commercial opener\u2014aligns with Finance's TCO and 12-month payback lens before discussing budget envelopes."
+        "coachingFeedback": "Smart commercial opener—aligns with Finance's TCO and payback criteria before asking for budget numbers."
       }
     },
     {
-      "id": "crm_f2",
+      "id": "pos4_f2",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "What is the absolute maximum budget you can spend on a CRM so I can pick the right tier?",
+      "text": "What is your maximum POS budget so I can quote our enterprise plan?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "I never quote a ceiling before seeing a business case. Tell me what problem you are solving and what it saves us first\u2014otherwise every vendor mysteriously quotes 98% of my budget.",
+      "response": "Show me the savings and total payment fees first—never lead with a budget ceiling.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -609,26 +611,26 @@
           "qualification": 0,
           "discipline": -3
         },
-        "coachingFeedback": "Trap: Blunt early budget interrogation. Earn the budget conversation by quantifying Sales's business pain first."
+        "coachingFeedback": "Trap: Blunt early budget push before proving commercial value."
       }
     },
     {
-      "id": "crm_f3",
+      "id": "pos4_f3",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "Are there upcoming board reviews, financial year-ends, or hiring peaks shaping when a rollout would need to happen?",
+      "text": "What approval dates and seasonal trading peaks drive your rollout schedule?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Our Q2 leadership budget review is in five weeks\u2014that is our window to get capital approval. We also hit our busiest graduate and pharma hiring surge in September, so any system must be live and embedded by August at the latest.",
+      "response": "Our Owner and I sign off budgets in three weeks. Tourist season ramps up sharply in May, so all five stores need to be live and trained by mid-April.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_f3",
-          "text": "Q2 budget review is in 5 weeks; system must be live by August ahead of the September hiring surge.",
+          "id": "pos4_pq_f3",
+          "text": "Budget sign-off in 3 weeks; all 5 stores must be live by mid-April before May tourist peak.",
           "suggestedBox": "bant"
         }
       ],
       "unlocksFlags": [
-        "crm_board_timeline"
+        "pos4_time"
       ],
       "evaluation": {
         "spin": "S",
@@ -641,17 +643,17 @@
           "qualification": 3,
           "discipline": 1
         },
-        "coachingFeedback": "Clean Timeline discovery\u2014pinning down the 5-week budget window and August go-live deadline."
+        "coachingFeedback": "Clean Timeline discovery—pinning down board dates and operational freeze windows."
       }
     },
     {
-      "id": "crm_f4",
+      "id": "pos4_f4",
       "stakeholderId": "fin",
       "topic": "tech_compliance",
-      "text": "Would you prefer OAuth 2.0 token sync or a webhook middleware layer between the CRM and Xero?",
+      "text": "Do you prefer GraphQL inventory mutations or webhooks between the POS and Xero?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "I am an accountant, not a systems architect. Take OAuth and webhooks to Cian\u2014with me, talk cash flow, license tiers, and contract risk.",
+      "response": "Talk APIs with Shane—with me, stick to payment transaction rates, hardware cost, and payback.",
       "pinnableQuotes": [],
       "unlocksFlags": [],
       "evaluation": {
@@ -665,26 +667,26 @@
           "qualification": 0,
           "discipline": -2.5
         },
-        "coachingFeedback": "Trap: Technical jargon with Finance. Always tailor your language to the stakeholder's role."
+        "coachingFeedback": "Trap: Heavy technical jargon with Finance. Match your altitude to each stakeholder's role."
       }
     },
     {
-      "id": "crm_f5",
+      "id": "pos4_f5",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "Besides seat licensing, what hidden CRM costs have surprised you or peers in the past?",
+      "text": "Beyond monthly per-register fees, what hidden POS costs make you wary?",
       "layer": 1,
       "requiresFlags": [],
-      "response": "Classic SaaS traps: paying full enterprise seat licenses for back-office staff who only need read-only reports, surprise fees for data-storage overages, and open-ended day-rate consulting bills for legacy data cleansing. I want capped onboarding costs and tiered user seats.",
+      "response": "Being forced onto expensive proprietary card-processing rates (even 0.4% extra eats €12,000 a year!) and having to bin perfectly working barcode scanners and cash drawers.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_f5",
-          "text": "Needs tiered seat pricing (read-only vs full users), predictable storage, and capped data-migration onboarding costs.",
+          "id": "pos4_pq_f5",
+          "text": "Wary of forced high card-processing rates (0.4% = €12k/yr) and unnecessary hardware replacement.",
           "suggestedBox": "bant"
         }
       ],
       "unlocksFlags": [
-        "crm_tco_fears"
+        "pos4_tco"
       ],
       "evaluation": {
         "spin": "P",
@@ -697,28 +699,28 @@
           "qualification": 2,
           "discipline": 1.5
         },
-        "coachingFeedback": "Credible commercial Problem question\u2014flagging hidden SaaS TCO traps builds immediate trust with a Financial Controller."
+        "coachingFeedback": "Credible commercial Problem question surfacing hidden TCO concerns."
       }
     },
     {
-      "id": "crm_f_l2_1",
+      "id": "pos4_fl2_1",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "Niamh just quantified \u20ac85,000 a year in lost client renewals and manual rep admin\u2014against your 12-month payback rule, what Year-1 funding envelope could that support?",
+      "text": "Laura's audit quantified €54,000 a year in oversold margin loss, trapped markdowns, and manual admin—against your 12-month payback target, what Year-1 budget works?",
       "layer": 2,
       "requiresFlags": [
-        "crm_cost_quantified"
+        "pos4_cost_quant"
       ],
-      "response": "Wait\u2014\u20ac55,000 in lost renewals alone? I hadn't seen those numbers tied directly to departing reps. If a scoped CRM eliminates even two-thirds of that leakage, I can back a Year-1 envelope of up to \u20ac50,000\u2014say \u20ac6,000 immediately for a fixed-scope data-cleanse and 3-week pilot, releasing the full license and rollout budget once Cian signs off.",
+      "response": "€54,000 in avoidable retail leakage makes the ROI crystal clear. As long as card-processing rates stay competitive, I can approve up to €36,000 for Year 1 across all five stores—covering software, iPad/tablet stands, and migration—pending Shane's quick Cork pilot.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_fl2_1",
-          "text": "Can back up to \u20ac50,000 Year-1 envelope: \u20ac6,000 immediately for a fixed-scope pilot, releasing full rollout budget once IT signs off.",
+          "id": "pos4_pq_fl2_1",
+          "text": "Can approve up to €36k Year-1 all-in budget across 5 stores pending 2-week Cork pilot and competitive card rates.",
           "suggestedBox": "bant"
         }
       ],
       "unlocksFlags": [
-        "crm_budget_unlocked"
+        "pos4_budget"
       ],
       "evaluation": {
         "spin": "N",
@@ -731,28 +733,28 @@
           "qualification": 4,
           "discipline": 2
         },
-        "coachingFeedback": "Textbook cross-stakeholder synthesis! Using Niamh's \u20ac85k quantified pain unlocked Eoin's real \u20ac50k phased Year-1 budget (\u20ac6k pilot + \u20ac44k rollout)."
+        "coachingFeedback": "Masterclass cross-stakeholder synthesis! Using Operations/Sales's quantified cost unlocked Finance's real phased budget."
       }
     },
     {
-      "id": "crm_f_l2_2",
+      "id": "pos4_fl2_2",
       "stakeholderId": "fin",
       "topic": "commercials",
-      "text": "Cian flagged that your top three pharma clients now audit EU green hosting and ethical-AI governance annually\u2014how much recurring revenue is tied to passing those audits?",
+      "text": "Shane noted two flagship outdoor brands now link dealer allocations to paperless circular-retail repair tracking—what revenue is tied to them?",
       "layer": 2,
       "requiresFlags": [
-        "crm_esg_ai_mandate"
+        "pos4_esg"
       ],
-      "response": "Those three enterprise pharma accounts represent \u20ac950,000 in annual gross margin\u2014nearly 40% of our business. Their next supplier compliance review lands in Q3, so passing the data-governance, GDPR, and EU hosting checks isn't a nice-to-have; it protects our core revenue line.",
+      "response": "Those two flagship jacket and boot brands drive €640,000 in annual store sales—nearly 30% of our turnover—and autumn range allocations lock in Q3. Supporting digital receipts and repair/trade-in logging keeps us in their top partner tier.",
       "pinnableQuotes": [
         {
-          "id": "crm_pq_fl2_2",
-          "text": "Top 3 pharma accounts represent \u20ac950,000/yr gross margin (~40% of business) with Q3 compliance audits\u2014GDPR & EU hosting governance protects core revenue.",
+          "id": "pos4_pq_fl2_2",
+          "text": "Two flagship outdoor brands drive €640k/yr (~30% turnover) with Q3 circular-retail partner criteria.",
           "suggestedBox": "pain"
         }
       ],
       "unlocksFlags": [
-        "crm_arr_risk"
+        "pos4_arr"
       ],
       "evaluation": {
         "spin": "I",
@@ -765,12 +767,10 @@
           "qualification": 3.5,
           "discipline": 1.5
         },
-        "coachingFeedback": "Major Implication breakthrough! Connecting IT's pharma audit constraints to Finance revealed \u20ac950k in annual gross margin on the line before Q3."
+        "coachingFeedback": "Major Implication breakthrough! Connecting IT's compliance/sustainability mandate to Finance surfaced major revenue at risk before a hard deadline."
       }
     }
   ],
-  "systemCategory": "CRM & Sales Platform",
-  "assignedProduct": "Salesforce Sales Cloud",
-  "weekSlot": "week4",
+  "assignedProduct": "Shopify POS",
   "auditSalt": "c5dc6c9f87b70c7cce36c61a6fabf037"
 }

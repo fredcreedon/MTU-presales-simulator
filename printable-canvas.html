@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFO8019 — Accessible Printable A4 Discovery &amp; Question-Planning Canvas</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 10mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e5e5e5;
+      font-family: Verdana, "Segoe UI", Arial, sans-serif;
+      color: #141414;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      letter-spacing: 0.015em;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-ghost { background: #334155; color: #f8fafc; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 14px auto;
+      padding: 9mm 10mm;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    body.cream-preview .page {
+      background: #fbf6e8;
+    }
+    .page:last-of-type { page-break-after: auto; }
+    .header-box {
+      border: 1.5px solid #141414;
+      background: #f1f5f4;
+      padding: 6px 10px;
+      text-align: left;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title { font-size: 12.5pt; font-weight: 700; margin: 0; }
+    .header-sub { font-size: 8.2pt; font-weight: 700; color: #333; margin-top: 1px; }
+    .header-badge { font-size: 8pt; font-weight: 700; border: 1.2px solid #141414; background: #fff; padding: 3px 7px; white-space: nowrap; }
+    .section {
+      border: 1.3px solid #141414;
+      margin-bottom: 7px;
+      padding: 7px 9px;
+    }
+    .section-title {
+      font-size: 8.6pt;
+      font-weight: 700;
+      background: #f1f5f4;
+      border-bottom: 1.1px solid #141414;
+      margin: -7px -9px 6px -9px;
+      padding: 3.5px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-hint {
+      font-weight: 400;
+      font-size: 7.4pt;
+      color: #333;
+    }
+    .lines {
+      border-bottom: 1px solid #888;
+      height: 15.5px;
+      margin-bottom: 3px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+    .stakeholder-card {
+      border: 1.1px solid #141414;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stakeholder-head {
+      background: #f1f5f4;
+      border-bottom: 1px solid #141414;
+      margin: -6px -7px 4px -7px;
+      padding: 4px 6px;
+      font-weight: 700;
+      font-size: 8.2pt;
+    }
+    .stakeholder-role { font-weight: 400; font-size: 7.3pt; color: #333; display: block; margin-top: 1px; }
+    .small-label { font-size: 7.5pt; font-weight: 700; color: #141414; margin-top: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      margin-top: 2px;
+    }
+    .plan-table th {
+      background: #f1f5f4;
+      border: 1px solid #333;
+      padding: 3.5px 5px;
+      text-align: left;
+      font-size: 7.6pt;
+      font-weight: 700;
+    }
+    .plan-table td {
+      border: 1px solid #555;
+      padding: 4px 5px;
+      height: 25px;
+      vertical-align: top;
+      color: #444;
+    }
+    .risk-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 7.8pt;
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #666;
+    }
+    .canvas-col {
+      border: 1.2px solid #141414;
+      padding: 6px 7px;
+      height: 110mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .col-head {
+      background: #f1f5f4;
+      border-bottom: 1.1px solid #141414;
+      margin: -6px -7px 5px -7px;
+      padding: 4px 6px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 7.9pt;
+    }
+    .col-zone-top {
+      flex: 0.9;
+      border-bottom: 1px dashed #666;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+    }
+    .col-zone-bottom { flex: 1.2; }
+    .zone-sub {
+      font-size: 7pt;
+      color: #444;
+      margin-bottom: 2px;
+    }
+    .clue-strip {
+      border: 1px dashed #333;
+      text-align: left;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 3.5px 8px;
+      margin: -2px 0 7px 0;
+      background: #fafafa;
+    }
+    table.bant {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.9pt;
+    }
+    table.bant td {
+      border-bottom: 1px solid #bbb;
+      padding: 5px 3px;
+      vertical-align: middle;
+    }
+    table.bant tr:last-child td { border-bottom: none; }
+    .cb {
+      display: inline-block;
+      width: 9.5px;
+      height: 9.5px;
+      border: 1.2px solid #141414;
+      margin-right: 3px;
+      vertical-align: -1px;
+    }
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: #333;
+      border-top: 1px solid #888;
+      padding-top: 3.5px;
+      margin-top: auto;
+    }
+    @media print {
+      body { background: #fff !important; }
+      .toolbar { display: none !important; }
+      .page {
+        width: auto;
+        height: 277mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>INFO8019 Accessible A4 Discovery Canvas</strong> — Tip: Print double-sided on pastel/cream A4 paper to reduce visual glare</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-ghost" id="btn-load-crm">Fill: Cloud CRM</button>
+      <button class="btn btn-ghost" id="btn-load-cyber">Fill: Cybersecurity</button>
+      <label class="btn btn-ghost" style="display:inline-block">
+        Fill from Local .json
+        <input type="file" id="file-scenario" accept=".json" style="display:none" />
+      </label>
+      <button class="btn btn-ghost" id="btn-cream">Preview Cream Paper</button>
+      <button class="btn btn-ghost" id="btn-blank">Reset Blank</button>
+      <button class="btn" onclick="window.print()">Print Double-Sided A4</button>
+    </div>
+  </div>
+
+  <!-- SIDE 1: PRE-CALL BRIEF & QUESTION RATIONALE PLAN -->
+  <section class="page">
+    <div>
+      <div class="header-box">
+        <div>
+          <div class="header-title">INFO8019 Pre-Sales Discovery &amp; Planning Worksheet</div>
+          <div class="header-sub">Side 1: Pre-Call Client Brief &amp; Opening Question Plan (40-Min Standard / 50-Min +10m DSS)</div>
+        </div>
+        <div class="header-badge">Side 1 of 2</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:8.4pt; margin-bottom:6px;">
+        <span><strong>Student Name:</strong> _______________________________</span>
+        <span><strong>Student ID:</strong> ___________________</span>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>1. Company Snapshot &amp; Public Drivers</span>
+          <span class="section-hint">Read first — do not spend turns asking facts already listed here</span>
+        </div>
+        <div id="brief-content">
+          <div class="small-label">Client Profile &amp; Sector:</div>
+          <div class="lines"></div>
+          <div class="lines"></div>
+          <div class="small-label">Key Public Business Drivers &amp; Context:</div>
+          <div class="lines"></div>
+          <div class="lines"></div>
+          <div class="lines"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>2. Buying Committee (Pre-Call Hypotheses)</span>
+          <span class="section-hint">Predict each role's priority and what not to ask them</span>
+        </div>
+        <div class="grid-3" id="buying-committee-grid">
+          <div class="stakeholder-card">
+            <div class="stakeholder-head">Stakeholder 1<span class="stakeholder-role">Operations / Sales Lead</span></div>
+            <div class="small-label">Likely Priority:</div>
+            <div class="lines"></div><div class="lines"></div>
+            <div class="small-label">Opening Hypothesis:</div>
+            <div class="lines"></div><div class="lines"></div>
+          </div>
+          <div class="stakeholder-card">
+            <div class="stakeholder-head">Stakeholder 2<span class="stakeholder-role">IT / Security Lead</span></div>
+            <div class="small-label">Likely Priority:</div>
+            <div class="lines"></div><div class="lines"></div>
+            <div class="small-label">Opening Hypothesis:</div>
+            <div class="lines"></div><div class="lines"></div>
+          </div>
+          <div class="stakeholder-card">
+            <div class="stakeholder-head">Stakeholder 3<span class="stakeholder-role">Finance / CFO</span></div>
+            <div class="small-label">Likely Priority:</div>
+            <div class="lines"></div><div class="lines"></div>
+            <div class="small-label">Opening Hypothesis:</div>
+            <div class="lines"></div><div class="lines"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <div class="section-title">
+          <span>3. Opening Question Plan &amp; Rationale (Before Starting Calls)</span>
+          <span class="section-hint">Note why you are choosing each question before clicking</span>
+        </div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th style="width:17%">Target Role</th>
+              <th style="width:41%">Question / Topic I Plan to Ask</th>
+              <th style="width:42%">Why I Am Choosing It (SPIN / BANT / Risk Goal)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.</td><td></td><td></td></tr>
+            <tr><td>2.</td><td></td><td></td></tr>
+            <tr><td>3.</td><td></td><td></td></tr>
+            <tr><td>4.</td><td></td><td></td></tr>
+            <tr><td>5.</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="risk-strip">
+          <strong>Non-Functional Risks to Probe:</strong>
+          <span><span class="cb"></span>Tech &amp; Legacy Integration</span>
+          <span><span class="cb"></span>GDPR &amp; Data Privacy</span>
+          <span><span class="cb"></span>Sustainability (ESG) &amp; Accessibility</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-line">
+      <span>INFO8019 • Ungraded planning scratchpad (hand in at lab exit during Summative Exam)</span>
+      <span>Side 1 of 2</span>
+    </div>
+  </section>
+
+  <!-- SIDE 2: LIVE DISCOVERY RATIONALE & SYNTHESIS CANVAS -->
+  <section class="page">
+    <div>
+      <div class="header-box">
+        <div>
+          <div class="header-title">INFO8019 Discovery &amp; Synthesis Canvas</div>
+          <div class="header-sub">Side 2: Live Question Rationale &amp; Clue Mapping → 4-Box Discovery Dossier</div>
+        </div>
+        <div class="header-badge">Side 2 of 2</div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:6px;" id="canvas-columns">
+        <div class="canvas-col">
+          <div class="col-head" id="col-head-0">Stakeholder 1: Ops / Sales</div>
+          <div class="col-zone-top">
+            <div class="small-label" style="margin-top:0;">Questions Chosen &amp; Why:</div>
+            <div class="zone-sub">What gap, SPIN step, or clue am I testing?</div>
+          </div>
+          <div class="col-zone-bottom">
+            <div class="small-label">Clues, Pain &amp; € Numbers Uncovered:</div>
+            <div class="zone-sub">Star facts to carry over to IT or Finance</div>
+          </div>
+        </div>
+        <div class="canvas-col">
+          <div class="col-head" id="col-head-1">Stakeholder 2: IT &amp; Security</div>
+          <div class="col-zone-top">
+            <div class="small-label" style="margin-top:0;">Questions Chosen &amp; Why:</div>
+            <div class="zone-sub">What tech, GDPR, or follow-up clue am I probing?</div>
+          </div>
+          <div class="col-zone-bottom">
+            <div class="small-label">Clues, Architecture &amp; Risk Findings:</div>
+            <div class="zone-sub">Star compliance/ESG blockers for Finance</div>
+          </div>
+        </div>
+        <div class="canvas-col">
+          <div class="col-head" id="col-head-2">Stakeholder 3: Finance / CFO</div>
+          <div class="col-zone-top">
+            <div class="small-label" style="margin-top:0;">Questions Chosen &amp; Why:</div>
+            <div class="zone-sub">Which Ops/IT numbers justify Budget/Timeline?</div>
+          </div>
+          <div class="col-zone-bottom">
+            <div class="small-label">Budget, ROI &amp; Commercial Exposure:</div>
+            <div class="zone-sub">Record payback rules, ARR at risk &amp; dates</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clue-strip">
+        Tip: Draw arrows above linking a clue to the next stakeholder and why you are following up (follow-ups blend silently in Exam Mode).
+      </div>
+
+      <div class="grid-2">
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><span>Box 3 Prep: BANT Qualification</span></div>
+          <table class="bant">
+            <tr>
+              <td style="width:24%; font-weight:700;">Budget</td>
+              <td style="width:30%; white-space:nowrap;"><span class="cb"></span>U &nbsp;<span class="cb"></span>P &nbsp;<span class="cb"></span>C</td>
+              <td>_______________________</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Authority</td>
+              <td style="white-space:nowrap;"><span class="cb"></span>U &nbsp;<span class="cb"></span>P &nbsp;<span class="cb"></span>C</td>
+              <td>_______________________</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Need</td>
+              <td style="white-space:nowrap;"><span class="cb"></span>U &nbsp;<span class="cb"></span>P &nbsp;<span class="cb"></span>C</td>
+              <td>_______________________</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Timeline</td>
+              <td style="white-space:nowrap;"><span class="cb"></span>U &nbsp;<span class="cb"></span>P &nbsp;<span class="cb"></span>C</td>
+              <td>_______________________</td>
+            </tr>
+          </table>
+          <div style="font-size:7pt; color:#333; margin-top:3px;">U = Unexplored &nbsp;|&nbsp; P = Partial &nbsp;|&nbsp; C = Confirmed</div>
+        </div>
+
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><span>Box 2 Prep: Hidden Constraints</span></div>
+          <div class="small-label" style="margin-top:0;">Technical &amp; Integration:</div>
+          <div class="lines"></div><div class="lines"></div>
+          <div class="small-label">GDPR &amp; Data Privacy:</div>
+          <div class="lines"></div><div class="lines"></div>
+          <div class="small-label">Sustainability (ESG) &amp; Accessibility:</div>
+          <div class="lines"></div><div class="lines"></div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <div class="section-title"><span>Boxes 1 &amp; 4 Prep: Quantified Impact &amp; Commercial Verdict Scratchpad</span></div>
+        <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:10px;">
+          <div>
+            <div class="small-label" style="margin-top:0;">Quantified Business Pain (€ Cost, Hours Lost, Revenue at Risk):</div>
+            <div class="lines"></div>
+            <div class="lines"></div>
+            <div class="lines"></div>
+          </div>
+          <div>
+            <div class="small-label" style="margin-top:0; margin-bottom:5px;">Commercial Verdict:</div>
+            <div style="margin-bottom:4px;"><span class="cb"></span> <strong>Go</strong> (Proceed to Full Proposal)</div>
+            <div style="margin-bottom:4px;"><span class="cb"></span> <strong>Conditional</strong> (Scoped Pilot / Clarify)</div>
+            <div style="margin-bottom:4px;"><span class="cb"></span> <strong>No-Go</strong> (Qualify Out)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-line">
+      <span>INFO8019 • Final ~12m: Complete 4-Box Dossier → Download .html file → Upload to Canvas assignment → Hand in this sheet</span>
+      <span>Side 2 of 2</span>
+    </div>
+  </section>
+
+  <script>
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    const defaultBriefHtml = document.getElementById("brief-content").innerHTML;
+    const defaultCommitteeHtml = document.getElementById("buying-committee-grid").innerHTML;
+
+    function populateScenario(sc) {
+      document.getElementById("brief-content").innerHTML = `
+        <div style="font-weight:700; font-size:9pt; margin-bottom:2px;">${esc(sc.brief.companyName)} <span style="font-weight:400; font-size:8pt; color:#333;">— ${esc(sc.brief.sector)}</span></div>
+        <p style="margin:3px 0 5px 0; font-size:8.1pt; line-height:1.38;">${esc(sc.brief.snapshot)}</p>
+        <div class="small-label">Public Business Drivers:</div>
+        <ul style="margin:2px 0 0 15px; padding:0; font-size:7.9pt;">
+          ${(sc.brief.publicDrivers || []).map(d => `<li style="margin-bottom:1px;">${esc(d)}</li>`).join("")}
+        </ul>`;
+
+      document.getElementById("buying-committee-grid").innerHTML = (sc.stakeholders || []).slice(0, 3).map((st) => `
+        <div class="stakeholder-card">
+          <div class="stakeholder-head">${esc(st.name)}<span class="stakeholder-role">${esc(st.role)} (${esc(st.department)})</span></div>
+          <div class="small-label">Likely Priority:</div>
+          <div class="lines"></div><div class="lines"></div>
+          <div class="small-label">Opening Hypothesis:</div>
+          <div class="lines"></div><div class="lines"></div>
+        </div>`).join("");
+
+      (sc.stakeholders || []).slice(0, 3).forEach((st, idx) => {
+        const el = document.getElementById("col-head-" + idx);
+        if (el) el.textContent = `${st.name} — ${st.role}`;
+      });
+    }
+
+    async function loadBuiltIn(path) {
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error("Serve over HTTP(S) or use 'Fill from Local .json'.");
+        populateScenario(await res.json());
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+    document.getElementById("btn-load-crm").addEventListener("click", () => loadBuiltIn("./scenarios/formative-crm.json"));
+    document.getElementById("btn-load-cyber").addEventListener("click", () => loadBuiltIn("./scenarios/formative-cybersecurity.json"));
+    document.getElementById("btn-cream").addEventListener("click", () => document.body.classList.toggle("cream-preview"));
+
+    document.getElementById("file-scenario").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const raw = JSON.parse(await f.text());
+        populateScenario(raw.scenario || raw);
+      } catch {
+        alert("Could not parse that scenario JSON file.");
+      }
+    });
+
+    document.getElementById("btn-blank").addEventListener("click", () => {
+      document.getElementById("brief-content").innerHTML = defaultBriefHtml;
+      document.getElementById("buying-committee-grid").innerHTML = defaultCommitteeHtml;
+      ["Stakeholder 1: Ops / Sales", "Stakeholder 2: IT & Security", "Stakeholder 3: Finance / CFO"].forEach((t, i) => {
+        const el = document.getElementById("col-head-" + i);
+        if (el) el.textContent = t;
+      });
+    });
+  </script>
+</body>
+</html>

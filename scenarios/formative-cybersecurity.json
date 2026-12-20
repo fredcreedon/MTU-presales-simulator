@@ -1,0 +1,774 @@
+{
+  "id": "leevalley-cyber-v2",
+  "title": "Lee Valley Precision \u2014 Managed Cybersecurity & NIS2 Readiness",
+  "version": "2.6",
+  "timing": {
+    "examMinutes": 40,
+    "extendedMinutes": 50,
+    "warningMinutesLeft": 12,
+    "maxTurns": 14,
+    "minutesPerTurn": 2
+  },
+  "brief": {
+    "companyName": "Lee Valley Precision Components Ltd.",
+    "sector": "Med-Tech & Industrial Component Manufacturing (80 Staff \u2014 Cork)",
+    "snapshot": "Lee Valley Precision manufactures precision-machined parts for multinational pharmaceutical and med-tech plants in Cork. Until recently, IT security consisted of standard desktop antivirus and a basic office firewall. Two enterprise med-tech customers have now issued strict NIS2 supply-chain cybersecurity questionnaires requiring MFA, endpoint detection, immutable backups, and 24-hour incident reporting. Your pre-sales team has 45 minutes across Plant Operations, IT, and Finance to diagnose operational/security risks, qualify BANT, and recommend a realistic path forward.",
+    "publicDrivers": [
+      "Supplies critical components to two regulated multinational life-sciences plants in Cork",
+      "Enterprise customers enforcing EU NIS2 supply-chain cybersecurity assessments in 2026/27",
+      "Lean internal IT team supporting both office Microsoft 365 users and CNC factory-floor machines"
+    ]
+  },
+  "scoring": {
+    "maxDiscoveryDepth": 25,
+    "maxQualification": 20,
+    "maxDiscipline": 15,
+    "situationSoftCap": 3,
+    "minQuestionsPerStakeholder": 2
+  },
+  "dossierConfig": {
+    "wordLimits": {
+      "quantifiedPain": 110,
+      "constraints": 85,
+      "bantEvidence": 45,
+      "verdictRationale": 130
+    }
+  },
+  "stakeholders": [
+    {
+      "id": "ops",
+      "name": "Declan Cotter",
+      "role": "Plant Operations Manager",
+      "department": "Production & Quality",
+      "initials": "DC",
+      "accentColor": "#0f766e",
+      "initialRapport": 55,
+      "openingGreeting": "Welcome to the plant. My job is keeping twelve CNC production lines running on schedule\u2014my biggest worry is security software locking out operators mid-shift."
+    },
+    {
+      "id": "it",
+      "name": "Orla Fitzgerald",
+      "role": "IT & Systems Manager",
+      "department": "Information Systems",
+      "initials": "OF",
+      "accentColor": "#334155",
+      "initialRapport": 45,
+      "openingGreeting": "Glad you are here. I have one junior technician and 80 staff\u2014please don't pitch a complex DIY security dashboard that generates 500 alerts a night nobody here can monitor."
+    },
+    {
+      "id": "fin",
+      "name": "Maeve O'Driscoll",
+      "role": "Finance & Compliance Director",
+      "department": "Finance & Risk",
+      "initials": "MO",
+      "accentColor": "#92400e",
+      "initialRapport": 45,
+      "openingGreeting": "Hi\u2014let's be pragmatic. Cybersecurity vendors love selling fear. I need to understand actual contract exposure, cyber-insurance requirements, and predictable annual cost."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cyb_o1",
+      "stakeholderId": "ops",
+      "topic": "operations",
+      "text": "How do production teams currently receive CAD design files from clients and load them onto the factory floor?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Customers email CAD specs to our engineering inbox. Engineers download them to a shared network folder, and floor supervisors copy jobs onto USB sticks or older Windows PCs next to the CNC machines so operators can load them quickly.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_o1",
+          "text": "Engineers download client CAD files to shared folders and supervisors transfer jobs to factory PCs using USB sticks.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_usb_workflow"
+      ],
+      "evaluation": {
+        "spin": "S",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 4,
+        "points": {
+          "discoveryDepth": 1.5,
+          "qualification": 0,
+          "discipline": 1
+        },
+        "coachingFeedback": "Clear Situation opener revealing the IT-to-factory-floor USB file transfer habit."
+      }
+    },
+    {
+      "id": "cyb_o2",
+      "stakeholderId": "ops",
+      "topic": "operations",
+      "text": "Where have IT outages, phishing scares, or security workarounds disrupted production or quality audits recently?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Four months ago a phishing email hit our dispatch PC and froze our shipping label system for half a day\u2014we nearly missed a JIT med-tech delivery slot. Worse, operators currently share one factory-floor login because individual passwords slow down shift handovers, and nobody wants security agents rebooting CNC controller PCs mid-batch.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_o2",
+          "text": "Phishing froze dispatch for half a day nearly missing a JIT med-tech slot; floor operators share one generic PC login.",
+          "suggestedBox": "pain"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_floor_risk"
+      ],
+      "evaluation": {
+        "spin": "P",
+        "bant": "N",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 8,
+        "points": {
+          "discoveryDepth": 3,
+          "qualification": 2,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Strong Problem question! Surfacing the dispatch phishing freeze and shared floor logins unlocks Layer 2 probes with both Declan and IT."
+      }
+    },
+    {
+      "id": "cyb_o3",
+      "stakeholderId": "ops",
+      "topic": "operations",
+      "text": "How many employees and CNC lines operate on the plant floor?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Eighty staff overall and twelve CNC lines\u2014that was in the brief we shared beforehand.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "S",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": -3,
+        "points": {
+          "discoveryDepth": 0.5,
+          "qualification": 0,
+          "discipline": 0
+        },
+        "coachingFeedback": "Low-value Situation fact already in the Pre-Call Brief."
+      }
+    },
+    {
+      "id": "cyb_o4",
+      "stakeholderId": "ops",
+      "topic": "commercials",
+      "text": "Who signs off on a cybersecurity programme here\u2014what roles do Operations, IT, and Finance play?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Maeve controls funding and reports directly to the Board\u2014under NIS2, directors actually carry personal governance oversight now. Orla vets all technical controls and managed-service SLAs, and I hold operational sign-off to make sure production uptime isn't disrupted.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_o4",
+          "text": "Finance/Board hold funding & NIS2 governance oversight, IT vets technical controls/SLAs, and Ops holds production-uptime sign-off.",
+          "suggestedBox": "bant"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_authority_mapped"
+      ],
+      "evaluation": {
+        "spin": "S",
+        "bant": "A",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 5,
+        "points": {
+          "discoveryDepth": 1.5,
+          "qualification": 3,
+          "discipline": 1
+        },
+        "coachingFeedback": "Clean Authority mapping including Board-level NIS2 governance accountability."
+      }
+    },
+    {
+      "id": "cyb_o5",
+      "stakeholderId": "ops",
+      "topic": "tech_compliance",
+      "text": "Our Enterprise XDR platform locks down every machine automatically\u2014can we deploy our strict blocking policy across your factory PCs next week?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Absolutely not! Auto-quarantining or rebooting a CNC controller mid-run ruins \u20ac15,000 worth of titanium stock and stalls a hospital supplier line. Understand plant operations before proposing controls.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "NONE",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": true,
+        "rapportDelta": -14,
+        "points": {
+          "discoveryDepth": 0,
+          "qualification": 0,
+          "discipline": -3
+        },
+        "coachingFeedback": "Trap: Premature, tone-deaf security pitch ignoring factory uptime."
+      }
+    },
+    {
+      "id": "cyb_o6",
+      "stakeholderId": "ops",
+      "topic": "commercials",
+      "text": "If security monitoring ran silently in the background with zero unscheduled floor reboots and fast clean recovery, what would that mean for your plant?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Peace of mind on JIT delivery SLAs and passing med-tech quality audits first time\u2014instead of engineers burning days answering vendor security checklists they barely understand.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_o6",
+          "text": "Protects JIT med-tech delivery SLAs and passes quality/security audits without draining engineering hours.",
+          "suggestedBox": "pain"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_need_payoff"
+      ],
+      "evaluation": {
+        "spin": "N",
+        "bant": "N",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 8,
+        "points": {
+          "discoveryDepth": 3,
+          "qualification": 2,
+          "discipline": 1
+        },
+        "coachingFeedback": "Effective Need-Payoff tailored to a Plant Manager's priorities (uptime and audits)."
+      }
+    },
+    {
+      "id": "cyb_o_l2_1",
+      "stakeholderId": "ops",
+      "topic": "operations",
+      "text": "Following up on that half-day dispatch freeze\u2014what does even two days of unplanned ransomware or IT downtime cost Lee Valley in lost output and SLA penalties?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_floor_risk"
+      ],
+      "response": "We calculated it for our business-continuity review: one full day of stopped production costs \u20ac28,000 in idle labour and lost margin, plus a \u20ac15,000 expedited-shipping SLA penalty per missed med-tech batch. A three-day ransomware outage would easily hit \u20ac115,000 before recovery costs\u2014and Maeve hasn't factored SLA penalties into her IT risk line.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_ol2_1",
+          "text": "Unplanned downtime costs \u20ac28k/day plus \u20ac15k SLA penalties per missed med-tech batch\u2014a 3-day outage hits \u20ac115,000+.",
+          "suggestedBox": "pain"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_cost_quantified"
+      ],
+      "evaluation": {
+        "spin": "I",
+        "bant": "N",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 10,
+        "points": {
+          "discoveryDepth": 4.5,
+          "qualification": 2.5,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "High-impact Implication follow-up! Quantifying \u20ac115k+ outage exposure unlocks Finance's real budget conversation."
+      }
+    },
+    {
+      "id": "cyb_o_l2_2",
+      "stakeholderId": "ops",
+      "topic": "tech_compliance",
+      "text": "Orla noted older plant terminals and strict MFA mandates\u2014how can we enforce strong authentication on the floor without blocking shift workers who don't carry company phones?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_it_ot_gap"
+      ],
+      "response": "That is a massive practical barrier everyone overlooks! Operators aren't allowed personal smartphones near precision clean-machining benches, and several older technicians find complex authenticator apps frustrating. Any rollout has to use physical FIDO2 tap-badges or hardware security keys and bite-sized plain-language awareness training.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_ol2_2",
+          "text": "Floor operators cannot carry personal phones near benches\u2014MFA must use physical tap-badges/FIDO2 keys and plain-language inclusive training.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_a11y_mfa"
+      ],
+      "evaluation": {
+        "spin": "I",
+        "bant": "NONE",
+        "constraint": "SUSTAINABILITY",
+        "isTrap": false,
+        "rapportDelta": 10,
+        "points": {
+          "discoveryDepth": 3.5,
+          "qualification": 2.5,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Excellent inclusive/practical design probe! Solving phone-free factory MFA with physical tap keys prevents user circumvention."
+      }
+    },
+    {
+      "id": "cyb_it1",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "What security controls, backups, and endpoint management tools are currently deployed across office and plant machines?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Microsoft 365 Business Basic for office staff, basic Windows Defender unmanaged, a single perimeter firewall, and nightly backups to a NAS box sitting in the same server room\u2014which isn't air-gapped or immutable.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_it1",
+          "text": "Unmanaged Windows Defender, single firewall, and nightly backups to a local non-immutable NAS in the same server room.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_it_stack"
+      ],
+      "evaluation": {
+        "spin": "S",
+        "bant": "NONE",
+        "constraint": "TECH",
+        "isTrap": false,
+        "rapportDelta": 5,
+        "points": {
+          "discoveryDepth": 1.5,
+          "qualification": 1.5,
+          "discipline": 1
+        },
+        "coachingFeedback": "Solid technical Situation baseline uncovering unmanaged endpoints and vulnerable local backups."
+      }
+    },
+    {
+      "id": "cyb_it2",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "What technical architecture or staffing constraints worry you most about meeting those NIS2 supply-chain requirements?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Two huge gaps. First, our flat network has zero segmentation between office Microsoft 365 PCs and the twelve factory CNC machines\u2014four of which still run older Windows OS versions that can't take heavy agents. Second, NIS2 expects 24-hour early-warning incident reporting and active threat hunting, which a two-person IT team simply cannot staff overnight\u2014we need 24/7 Managed Detection & Response (MDR), not another DIY console.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_it2",
+          "text": "Flat network with no IT/OT segmentation, 4 legacy CNC PCs, and a 2-person IT team needing 24/7 Managed Detection & Response (MDR) for NIS2 24-hr reporting.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_it_ot_gap"
+      ],
+      "evaluation": {
+        "spin": "P",
+        "bant": "NONE",
+        "constraint": "TECH",
+        "isTrap": false,
+        "rapportDelta": 9,
+        "points": {
+          "discoveryDepth": 3,
+          "qualification": 3,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Strong technical Problem question! Surfacing flat IT/OT networking and the need for managed 24/7 MDR unlocked a floor-MFA follow-up with Declan."
+      }
+    },
+    {
+      "id": "cyb_it3",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "Are your med-tech customers also asking for EU cloud sovereignty, energy-efficient hardware reuse, or formal Cyber Fundamentals (CyFun) attestation?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Yes\u2014both pharma plants require NCSC Cyber Fundamentals (CyFun) 'Important' level readiness plus EU-only SOC telemetry storage. On sustainability, our Board also wants cloud-native lightweight security that avoids buying racks of power-hungry on-premise security appliances.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_it3",
+          "text": "Clients require NCSC CyFun readiness and EU-only SOC data residency; Board prefers lightweight cloud-native tooling over power-hungry on-prem hardware.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_cyfun_mandate"
+      ],
+      "evaluation": {
+        "spin": "P",
+        "bant": "N",
+        "constraint": "SUSTAINABILITY",
+        "isTrap": false,
+        "rapportDelta": 8,
+        "points": {
+          "discoveryDepth": 2.5,
+          "qualification": 3,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Sharp discovery! Surfacing CyFun/EU-SOC requirements and green cloud-native preference unlocks a commercial risk probe with Finance."
+      }
+    },
+    {
+      "id": "cyb_it4",
+      "stakeholderId": "it",
+      "topic": "commercials",
+      "text": "What annual security budget has Finance approved for this year?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Talk to Maeve on budgets\u2014I only define the technical gaps and managed service requirements.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "NONE",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": true,
+        "rapportDelta": -8,
+        "points": {
+          "discoveryDepth": 0,
+          "qualification": 0,
+          "discipline": -2
+        },
+        "coachingFeedback": "Trap: Role mismatch asking IT for budget."
+      }
+    },
+    {
+      "id": "cyb_it5",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "Do you have an incident response plan written down?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "We have a two-page contact sheet from 2021, but it has never been updated or tested.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "S",
+        "bant": "NONE",
+        "constraint": "TECH",
+        "isTrap": true,
+        "rapportDelta": -4,
+        "points": {
+          "discoveryDepth": 0.5,
+          "qualification": 0.5,
+          "discipline": -1
+        },
+        "coachingFeedback": "Closed yes/no question yielding a minimal response."
+      }
+    },
+    {
+      "id": "cyb_it6",
+      "stakeholderId": "it",
+      "topic": "operations",
+      "text": "If we started with a non-disruptive security gap assessment and scoped MDR pilot, what proof points would earn your technical sign-off?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Run a 2-week passive network assessment plus an MDR pilot on 15 office endpoints (leaving CNC machines in monitor-only mode), verify immutable cloud backup recovery under 4 hours, and map every control cleanly to the NCSC CyFun checklist. Prove zero false-positive disruption and I will back full deployment.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_it6",
+          "text": "2-week gap assessment + 15-endpoint MDR pilot (monitor-only on CNC), verified <4-hr immutable backup restore, and NCSC CyFun control mapping.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_poc_gates"
+      ],
+      "evaluation": {
+        "spin": "N",
+        "bant": "A",
+        "constraint": "TECH",
+        "isTrap": false,
+        "rapportDelta": 9,
+        "points": {
+          "discoveryDepth": 3,
+          "qualification": 2,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Textbook Need-Payoff\u2014Orla defined the exact low-risk pilot acceptance gates."
+      }
+    },
+    {
+      "id": "cyb_it_l2_1",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "Declan mentioned shared factory logins and USB transfers of client CAD files\u2014what GDPR and IP breach exposure does that create if ransomware hits?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_floor_risk"
+      ],
+      "response": "It is a double regulatory breach. Those shared drives also sit on the same flat network as HR payroll records and 80 employee PPSNs/bank details\u2014meaning a single ransomware hit via a USB stick or shared login triggers both a mandatory 72-hour Data Protection Commission GDPR breach notification AND a 24-hour NIS2 incident report to our med-tech customers. We need strict network segmentation, USB port control, and role-based access immediately.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_itl2_1",
+          "text": "Flat network links factory USBs/shared logins to HR payroll/PPSN data\u2014a breach triggers both 72-hr GDPR DPC reporting and 24-hr NIS2 client alerts.",
+          "suggestedBox": "constraints"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_gdpr_exposure"
+      ],
+      "evaluation": {
+        "spin": "I",
+        "bant": "NONE",
+        "constraint": "GDPR",
+        "isTrap": false,
+        "rapportDelta": 12,
+        "points": {
+          "discoveryDepth": 4.5,
+          "qualification": 3.5,
+          "discipline": 2
+        },
+        "coachingFeedback": "Outstanding cross-stakeholder Implication probe! Connecting floor USBs/shared logins to HR data exposed dual GDPR + NIS2 breach liability."
+      }
+    },
+    {
+      "id": "cyb_it_l2_2",
+      "stakeholderId": "it",
+      "topic": "tech_compliance",
+      "text": "Without 24/7 MDR and IT/OT segmentation, what happens to your two-person team if a phishing attack lands on a Friday night?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_it_ot_gap",
+        "cyb_cyfun_mandate"
+      ],
+      "response": "Nobody would even notice until Monday at 7 AM\u2014by which time encryption would have wiped our local NAS backups and crossed straight into production. We would completely miss our 24-hour NIS2 early-warning window.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_itl2_2",
+          "text": "A Friday-night attack would go undetected until Monday, wiping local NAS backups and breaching the 24-hour NIS2 reporting window.",
+          "suggestedBox": "pain"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_weekend_blindspot"
+      ],
+      "evaluation": {
+        "spin": "I",
+        "bant": "N",
+        "constraint": "TECH",
+        "isTrap": false,
+        "rapportDelta": 8,
+        "points": {
+          "discoveryDepth": 3,
+          "qualification": 2,
+          "discipline": 1
+        },
+        "coachingFeedback": "Strong Implication question illustrating why 24/7 managed monitoring matters more than raw software features."
+      }
+    },
+    {
+      "id": "cyb_f1",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "How does Lee Valley evaluate cybersecurity spending\u2014is it weighed against risk avoidance, insurance premiums, or 3-year TCO?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "All three. I want a predictable 3-year per-endpoint subscription with zero surprise incident-response retainers, and I need to see how it satisfies our cyber-insurance renewal\u2014our insurer just warned they will hike premiums 40% or refuse cover next quarter without MFA and immutable backups.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_f1",
+          "text": "Needs predictable 3-year per-endpoint TCO; cyber insurer warned of 40% hike or refusal next quarter without MFA & immutable backups.",
+          "suggestedBox": "bant"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_insurance_driver"
+      ],
+      "evaluation": {
+        "spin": "S",
+        "bant": "B",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 7,
+        "points": {
+          "discoveryDepth": 1.5,
+          "qualification": 2.5,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Smart commercial opener\u2014uncovered a concrete cyber-insurance renewal lever."
+      }
+    },
+    {
+      "id": "cyb_f2",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "What is your maximum cybersecurity budget so I can quote our top tier?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "I never hand out a blank cheque before seeing the quantified exposure and exact compliance scope.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "NONE",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": true,
+        "rapportDelta": -12,
+        "points": {
+          "discoveryDepth": 0,
+          "qualification": 0,
+          "discipline": -3
+        },
+        "coachingFeedback": "Trap: Blunt early budget push before proving commercial risk."
+      }
+    },
+    {
+      "id": "cyb_f3",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "What insurance renewals, board meetings, or customer audit deadlines are setting your timeline?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Our cyber-insurance policy renews in ten weeks, and our Board Risk Committee meets in four weeks to approve Q2 spend. We need core MFA, backups, and MDR active before that insurance deadline.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_f3",
+          "text": "Board Risk Committee meets in 4 weeks; cyber-insurance renews in 10 weeks requiring MFA, immutable backups, and MDR active.",
+          "suggestedBox": "bant"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_timeline_known"
+      ],
+      "evaluation": {
+        "spin": "S",
+        "bant": "T",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 6,
+        "points": {
+          "discoveryDepth": 1.5,
+          "qualification": 3,
+          "discipline": 1
+        },
+        "coachingFeedback": "Clean Timeline discovery\u20144-week Board review and 10-week insurance renewal."
+      }
+    },
+    {
+      "id": "cyb_f4",
+      "stakeholderId": "fin",
+      "topic": "tech_compliance",
+      "text": "Do you prefer VLAN micro-segmentation with a SIEM syslog forwarder or kernel-level EDR hooks on your endpoints?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "That sounds like pure jargon to me\u2014ask Orla about VLANs and kernels. With me, focus on contract risk, insurance, and 3-year cost.",
+      "pinnableQuotes": [],
+      "unlocksFlags": [],
+      "evaluation": {
+        "spin": "NONE",
+        "bant": "NONE",
+        "constraint": "NONE",
+        "isTrap": true,
+        "rapportDelta": -12,
+        "points": {
+          "discoveryDepth": 0,
+          "qualification": 0,
+          "discipline": -2.5
+        },
+        "coachingFeedback": "Trap: Heavy technical jargon with Finance."
+      }
+    },
+    {
+      "id": "cyb_f5",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "What hidden costs in managed security contracts make you cautious about signing multi-year deals?",
+      "layer": 1,
+      "requiresFlags": [],
+      "response": "Sneaky log-ingestion overage fees, paying separately for incident-response callouts, and three-year lock-ins with steep auto-renewals. I need fixed all-in per-user/endpoint pricing and clear SLA credits.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_f5",
+          "text": "Wants fixed all-in per-endpoint pricing with no surprise log-ingestion overages or hidden incident-response fees.",
+          "suggestedBox": "bant"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_tco_fears"
+      ],
+      "evaluation": {
+        "spin": "P",
+        "bant": "B",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 8,
+        "points": {
+          "discoveryDepth": 2.5,
+          "qualification": 2,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Credible commercial Problem question surfacing real managed-security TCO pitfalls."
+      }
+    },
+    {
+      "id": "cyb_f_l2_1",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "Declan's continuity audit puts a 3-day plant outage at \u20ac115,000+ in lost output and SLA penalties\u2014alongside avoiding a 40% insurance hike, what Year-1 security budget does that justify?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_cost_quantified"
+      ],
+      "response": "Seeing the \u20ac15,000-per-batch SLA penalties on top of lost production makes the Board case crystal clear. I can ring-fence up to \u20ac42,000 for Year 1\u2014including \u20ac5,000 right away for Orla's 2-week gap assessment and 15-endpoint pilot, then \u20ac37,000 for full managed MDR, backups, and tap-key MFA once the pilot passes cleanly.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_fl2_1",
+          "text": "Can ring-fence \u20ac42,000 Year-1 budget: \u20ac5,000 upfront for 2-week assessment/pilot, releasing \u20ac37,000 upon clean IT/Ops sign-off.",
+          "suggestedBox": "bant"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_budget_unlocked"
+      ],
+      "evaluation": {
+        "spin": "N",
+        "bant": "B",
+        "constraint": "NONE",
+        "isTrap": false,
+        "rapportDelta": 12,
+        "points": {
+          "discoveryDepth": 4,
+          "qualification": 4,
+          "discipline": 2
+        },
+        "coachingFeedback": "Masterclass cross-stakeholder synthesis! Quantifying plant outage risk unlocked Maeve's \u20ac42k phased budget."
+      }
+    },
+    {
+      "id": "cyb_f_l2_2",
+      "stakeholderId": "fin",
+      "topic": "commercials",
+      "text": "Orla flagged that your two multinational med-tech clients now mandate NCSC CyFun readiness and EU-hosted SOC monitoring\u2014how much annual revenue depends on passing their supplier audit?",
+      "layer": 2,
+      "requiresFlags": [
+        "cyb_cyfun_mandate"
+      ],
+      "response": "Those two Cork med-tech plants account for \u20ac2.4 million a year\u2014over 60% of Lee Valley's revenue. Their formal NIS2 supply-chain attestation deadline is in four months. Failing that audit isn't an IT inconvenience; it is an existential threat to the company.",
+      "pinnableQuotes": [
+        {
+          "id": "cyb_pq_fl2_2",
+          "text": "Two med-tech clients represent \u20ac2.4M/yr (>60% of revenue) with a hard NIS2/CyFun attestation deadline in 4 months.",
+          "suggestedBox": "pain"
+        }
+      ],
+      "unlocksFlags": [
+        "cyb_arr_risk"
+      ],
+      "evaluation": {
+        "spin": "I",
+        "bant": "T",
+        "constraint": "SUSTAINABILITY",
+        "isTrap": false,
+        "rapportDelta": 11,
+        "points": {
+          "discoveryDepth": 4,
+          "qualification": 3.5,
+          "discipline": 1.5
+        },
+        "coachingFeedback": "Huge Implication & Timeline breakthrough! \u20ac2.4M/yr (60% of revenue) is tied to a 4-month NIS2 deadline."
+      }
+    }
+  ],
+  "systemCategory": "Managed Cybersecurity & Compliance",
+  "assignedProduct": "Assigned MDR / Security Suite (e.g. Trend Micro / Microsoft Defender)"
+}
